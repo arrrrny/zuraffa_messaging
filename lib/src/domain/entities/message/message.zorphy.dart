@@ -57,6 +57,35 @@ class Message {
     );
   }
 
+  /// Returns a copy of this entity with [field] set to [value].
+  ///
+  /// Delegates to [copyWith]: the receiver is never mutated and a
+  /// null [value] keeps the current field value.
+  Message copyWithField<T>(Field<Message, T> field, T value) {
+    switch (field.name) {
+      case 'id':
+        return copyWith(id: value as String);
+      case 'senderId':
+        return copyWith(senderId: value as String);
+      case 'recipientId':
+        return copyWith(recipientId: value as String);
+      case 'subject':
+        return copyWith(subject: value as String);
+      case 'body':
+        return copyWith(body: value as String);
+      case 'sentAt':
+        return copyWith(sentAt: value as int);
+      case 'state':
+        return copyWith(state: value as MessageDeliveryState);
+      default:
+        throw ArgumentError.value(
+          field.name,
+          'field',
+          'Message has no settable field with this name',
+        );
+    }
+  }
+
   Message copyWithMessage({
     String? id,
     String? senderId,

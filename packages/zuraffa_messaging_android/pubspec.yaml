@@ -1,0 +1,11 @@
+name: zuraffa_messaging_android
+description: Android platform package for zuraffa_messaging — the native messaging-store plugin (Kotlin) plus the contract conformance kit.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  zuraffa_messaging:
+    path: ../../

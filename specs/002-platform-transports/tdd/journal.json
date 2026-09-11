@@ -1,0 +1,1274 @@
+{
+  "schema": 1,
+  "feature": "002-platform-transports",
+  "entries": [
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T00:15:10.006694Z",
+      "finished_at": "2026-09-10T00:31:05.080295Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U1:hand",
+        "hand-step=U1:hand — replace _arg1() in test/tdd/002-platform-transports/u1_test.dart with a representative Object? — then re-run zfa tdd make U1 (issue #1323)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 7,
+        "red": 8,
+        "green": 1,
+        "done": 1
+      },
+      "stopped_at": "U1:hand"
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T00:15:09.942138Z",
+      "finished_at": "2026-09-10T00:31:05.087051Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U1:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T00:32:21.068727Z",
+      "finished_at": "2026-09-10T00:37:04.222832Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U2:hand",
+        "hand-step=U2:hand — replace _arg0() in test/tdd/002-platform-transports/u2_test.dart with a representative OutboundMessage — then re-run zfa tdd make U2 (issue #1323)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 6,
+        "red": 8,
+        "green": 2,
+        "done": 1
+      },
+      "stopped_at": "U2:hand"
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T00:32:21.003548Z",
+      "finished_at": "2026-09-10T00:37:04.227823Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U2:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T00:44:40.763180Z",
+      "finished_at": "2026-09-10T01:00:42.994024Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U3:hand",
+        "hand-step=U3:hand — replace _arg0() in test/tdd/002-platform-transports/u3_test.dart with a representative OutboundMessage — then re-run zfa tdd make U3 (issue #1323)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 5,
+        "red": 1,
+        "green": 10,
+        "done": 1
+      },
+      "stopped_at": "U3:hand"
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T00:44:40.676946Z",
+      "finished_at": "2026-09-10T01:00:43.002903Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U3:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T01:07:38.038513Z",
+      "finished_at": "2026-09-10T01:11:39.050601Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U5:verify-red",
+        "step_error=U5:verify-red outcome=compile-error exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 4,
+        "red": 0,
+        "green": 12,
+        "done": 1
+      },
+      "stopped_at": "U5:verify-red",
+      "error": {
+        "behavior": "U5",
+        "step": "verify-red",
+        "outcome": "compile-error",
+        "exit_code": 1,
+        "command": "dart /Users/arrrrny/Developer/zuraffa_messaging/.zfa-freeze/zuraffa/bin/zfa.dart tdd verify-red U5 --feature 002-platform-transports --project /Users/arrrrny/Developer/zuraffa_messaging",
+        "output": "zfa tdd verify-red: behavior U5\n   feature: 002-platform-transports\n   test: /Users/arrrrny/Developer/zuraffa_messaging/test/tdd/002-platform-transports/u5_test.dart\n   command: dart test {file} --plain-name \"{name}\"\n   runner exit: 1\n   classification: compile-error\nverify-red: behavior=U5 classification=compile-error certified=false feature=002-platform-transports\n\nzfa tdd verify-red: classification compile-error — fix the compile error in the test or its subject, then re-run `zfa tdd verify-red <behavior-id>`\n   no evidence written"
+      }
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T01:07:37.944744Z",
+      "finished_at": "2026-09-10T01:11:39.057558Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U5:verify-red",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T01:12:22.390760Z",
+      "finished_at": "2026-09-10T01:13:14.425629Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U5:verify-red",
+        "step_error=U5:verify-red outcome=compile-error exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 4,
+        "red": 0,
+        "green": 12,
+        "done": 1
+      },
+      "stopped_at": "U5:verify-red",
+      "error": {
+        "behavior": "U5",
+        "step": "verify-red",
+        "outcome": "compile-error",
+        "exit_code": 1,
+        "command": "dart /Users/arrrrny/Developer/zuraffa_messaging/.zfa-freeze/zuraffa/bin/zfa.dart tdd verify-red U5 --feature 002-platform-transports --project /Users/arrrrny/Developer/zuraffa_messaging",
+        "output": "zfa tdd verify-red: behavior U5\n   feature: 002-platform-transports\n   test: /Users/arrrrny/Developer/zuraffa_messaging/test/tdd/002-platform-transports/u5_test.dart\n   command: dart test {file} --plain-name \"{name}\"\n   runner exit: 1\n   classification: compile-error\nverify-red: behavior=U5 classification=compile-error certified=false feature=002-platform-transports\n\nzfa tdd verify-red: classification compile-error — fix the compile error in the test or its subject, then re-run `zfa tdd verify-red <behavior-id>`\n   no evidence written"
+      }
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T01:12:22.322901Z",
+      "finished_at": "2026-09-10T01:13:14.432705Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U5:verify-red",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T01:17:05.950555Z",
+      "finished_at": "2026-09-10T01:18:08.368377Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U5:verify-red",
+        "step_error=U5:verify-red outcome=compile-error exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 4,
+        "red": 0,
+        "green": 12,
+        "done": 1
+      },
+      "stopped_at": "U5:verify-red",
+      "error": {
+        "behavior": "U5",
+        "step": "verify-red",
+        "outcome": "compile-error",
+        "exit_code": 1,
+        "command": "dart /Users/arrrrny/Developer/zuraffa_messaging/.zfa-freeze/zuraffa/bin/zfa.dart tdd verify-red U5 --feature 002-platform-transports --project /Users/arrrrny/Developer/zuraffa_messaging",
+        "output": "zfa tdd verify-red: behavior U5\n   feature: 002-platform-transports\n   test: /Users/arrrrny/Developer/zuraffa_messaging/test/tdd/002-platform-transports/u5_test.dart\n   command: dart test {file} --plain-name \"{name}\"\n   runner exit: 1\n   classification: compile-error\nverify-red: behavior=U5 classification=compile-error certified=false feature=002-platform-transports\n\nzfa tdd verify-red: classification compile-error — fix the compile error in the test or its subject, then re-run `zfa tdd verify-red <behavior-id>`\n   no evidence written"
+      }
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T01:17:05.871566Z",
+      "finished_at": "2026-09-10T01:18:08.373847Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U5:verify-red",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T01:19:03.618159Z",
+      "finished_at": "2026-09-10T01:20:47.427907Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U5:make",
+        "step_error=U5:make outcome=not-certified-red exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 4,
+        "red": 0,
+        "green": 12,
+        "done": 1
+      },
+      "stopped_at": "U5:make",
+      "error": {
+        "behavior": "U5",
+        "step": "make",
+        "outcome": "not-certified-red",
+        "exit_code": 1,
+        "command": "dart /Users/arrrrny/Developer/zuraffa_messaging/.zfa-freeze/zuraffa/bin/zfa.dart tdd make U5 --feature 002-platform-transports --project /Users/arrrrny/Developer/zuraffa_messaging --suite-baseline /Users/arrrrny/Developer/zuraffa_messaging/specs/002-platform-transports/tdd/run-baseline.json",
+        "output": "zfa tdd make: behavior U5\n   feature: 002-platform-transports\n   test: /Users/arrrrny/Developer/zuraffa_messaging/test/tdd/002-platform-transports/u5_test.dart\nzfa tdd make: behavior \"U5\" has no certified-red evidence in cycle-log.md. Run `zfa tdd verify-red U5` first.\nmake: behavior=U5 outcome=not-certified-red feature=002-platform-transports"
+      }
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T01:19:03.538177Z",
+      "finished_at": "2026-09-10T01:20:47.435330Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U5:make",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T01:21:24.995453Z",
+      "finished_at": "2026-09-10T01:22:02.120328Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U5:hand",
+        "hand-step=U5:hand — replace the zfa:tdd: vacuous-guard guard at test/tdd/002-platform-transports/u5_test.dart with an assertion on the observable outcome, remove the marker, then re-run make (issue #1308)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 3,
+        "red": 1,
+        "green": 12,
+        "done": 1
+      },
+      "stopped_at": "U5:hand"
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T01:21:24.903538Z",
+      "finished_at": "2026-09-10T01:22:02.132221Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U5:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T01:22:26.613840Z",
+      "finished_at": "2026-09-10T01:22:50.396592Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U5:hand",
+        "hand-step=U5:hand — replace the zfa:tdd: vacuous-guard guard at test/tdd/002-platform-transports/u5_test.dart with an assertion on the observable outcome, remove the marker, then re-run make (issue #1308)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 3,
+        "red": 1,
+        "green": 12,
+        "done": 1
+      },
+      "stopped_at": "U5:hand"
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T01:22:26.526795Z",
+      "finished_at": "2026-09-10T01:22:50.403054Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U5:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T01:25:48.455932Z",
+      "finished_at": "2026-09-10T01:27:49.914474Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U6:hand",
+        "hand-step=U6:hand — replace _arg0() in test/tdd/002-platform-transports/u6_test.dart with a representative OutboundMessage — then re-run zfa tdd make U6 (issue #1323)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 2,
+        "red": 1,
+        "green": 13,
+        "done": 1
+      },
+      "stopped_at": "U6:hand"
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T01:25:48.389088Z",
+      "finished_at": "2026-09-10T01:27:49.922354Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U6:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T01:28:03.403789Z",
+      "finished_at": "2026-09-10T01:29:56.319489Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U7:hand",
+        "hand-step=U7:hand — replace _arg1() in test/tdd/002-platform-transports/u7_test.dart with a representative Object? — then re-run zfa tdd make U7 (issue #1323)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 1,
+        "red": 1,
+        "green": 14,
+        "done": 1
+      },
+      "stopped_at": "U7:hand"
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T01:28:03.338799Z",
+      "finished_at": "2026-09-10T01:29:56.330596Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U7:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T01:30:11.049899Z",
+      "finished_at": "2026-09-10T01:32:30.181062Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U8:hand",
+        "hand-step=U8:hand — replace _arg1() in test/tdd/002-platform-transports/u8_test.dart with a representative Object? — then re-run zfa tdd make U8 (issue #1323)"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 0,
+        "red": 1,
+        "green": 15,
+        "done": 1
+      },
+      "stopped_at": "U8:hand"
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T01:30:10.981878Z",
+      "finished_at": "2026-09-10T01:32:30.190473Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U8:hand",
+        "engine lane result=stopped — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "stopped",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T01:33:05.820889Z",
+      "finished_at": "2026-09-10T01:35:19.289360Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=U8:refactor",
+        "step_error=U8:refactor outcome=runner-error exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "runner-error",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 0,
+        "red": 0,
+        "green": 16,
+        "done": 1
+      },
+      "stopped_at": "U8:refactor",
+      "error": {
+        "behavior": "U8",
+        "step": "refactor",
+        "outcome": "runner-error",
+        "exit_code": 1,
+        "command": "dart /Users/arrrrny/Developer/zuraffa_messaging/.zfa-freeze/zuraffa/bin/zfa.dart tdd refactor U8 --feature 002-platform-transports --project /Users/arrrrny/Developer/zuraffa_messaging --suite-baseline /Users/arrrrny/Developer/zuraffa_messaging/specs/002-platform-transports/tdd/run-baseline.json",
+        "output": "zfa tdd refactor: preflight suite\n   command: dart test\n   preflight exit: 0\n   suite baseline: cached (2026-09-09T19:13:22.280269Z) — 8 pre-existing failure(s) excluded from the green verdicts (issue #922)\nzfa tdd refactor: applying passes\n   pass: build\n     command: /Users/arrrrny/dart-sdk/bin/dart /Users/arrrrny/Developer/zuraffa_messaging/.zfa-freeze/zuraffa/bin/zfa.dart build\n     exit: 1\n     changed: (none)\n   pass \"build\" failed — misfire-stop.\nzfa tdd refactor: re-proof suite\n   command: dart test\n   re-proof exit: 0\nrefactor: feature=002-platform-transports outcome=runner-error applied=0"
+      }
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T01:33:05.706684Z",
+      "finished_at": "2026-09-10T01:35:19.299244Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at U8:refactor",
+        "engine lane result=runner-error — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "runner-error",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-10T18:24:31.946795Z",
+      "finished_at": "2026-09-10T18:25:47.584745Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "stopped_at=A2:refactor",
+        "step_error=A2:refactor outcome=runner-error exit=1"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "runner-error",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 0,
+        "red": 0,
+        "green": 16,
+        "done": 1
+      },
+      "stopped_at": "A2:refactor",
+      "error": {
+        "behavior": "A2",
+        "step": "refactor",
+        "outcome": "runner-error",
+        "exit_code": 1,
+        "command": "dart /Users/arrrrny/Developer/zuraffa_messaging/.zfa-freeze/zuraffa/bin/zfa.dart tdd refactor A2 --feature 002-platform-transports --project /Users/arrrrny/Developer/zuraffa_messaging --suite-baseline /Users/arrrrny/Developer/zuraffa_messaging/specs/002-platform-transports/tdd/run-baseline.json",
+        "output": "zfa tdd refactor: preflight suite\n   command: dart test\n   preflight exit: 0\n   suite baseline: cached (2026-09-09T19:13:22.280269Z) — 8 pre-existing failure(s) excluded from the green verdicts (issue #922)\nzfa tdd refactor: applying passes\n   pass: build\n     command: /Users/arrrrny/dart-sdk/bin/dart /Users/arrrrny/Developer/zuraffa_messaging/.zfa-freeze/zuraffa/bin/zfa.dart build\n     exit: 1\n     changed: (none)\n   pass \"build\" failed — misfire-stop.\nzfa tdd refactor: re-proof suite\n   command: dart test\n   re-proof exit: 0\nrefactor: feature=002-platform-transports outcome=runner-error applied=0"
+      }
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-10T18:24:31.881833Z",
+      "finished_at": "2026-09-10T18:25:47.601351Z",
+      "gate_state": "red",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [
+        "engine lane stopped at A2:refactor",
+        "engine lane result=runner-error — fail fast, no skin step spawned"
+      ],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "runner-error",
+      "behaviors": [],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "engine",
+      "phase": "drive",
+      "started_at": "2026-09-11T15:49:27.840735Z",
+      "finished_at": "2026-09-11T16:03:46.391803Z",
+      "gate_state": "green",
+      "receipts": [
+        "tdd/04-engine-receipt.json"
+      ],
+      "violations": [],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": null,
+        "contract_schema": null
+      },
+      "result": "complete",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "counts": {
+        "total": 17,
+        "pending": 0,
+        "red": 0,
+        "green": 0,
+        "done": 17
+      },
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "skin",
+      "phase": "drive",
+      "started_at": "2026-09-11T16:03:46.405970Z",
+      "finished_at": "2026-09-11T16:03:46.440009Z",
+      "gate_state": "green",
+      "receipts": [
+        "tdd/04-skin-receipt.json"
+      ],
+      "violations": [],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "complete",
+      "behaviors": [],
+      "counts": {
+        "total": 0,
+        "pending": 0,
+        "red": 0,
+        "green": 0,
+        "done": 0
+      },
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "aggregate",
+      "started_at": "2026-09-11T15:49:27.681404Z",
+      "finished_at": "2026-09-11T16:03:46.445362Z",
+      "gate_state": "green",
+      "receipts": [
+        "tdd/04-engine-receipt.json",
+        "tdd/04-skin-receipt.json"
+      ],
+      "violations": [],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "complete",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "contract:A1",
+        "contract:A2",
+        "contract:A3",
+        "contract:A4",
+        "contract:A5",
+        "contract:A6"
+      ],
+      "stopped_at": null
+    },
+    {
+      "feature": "002-platform-transports",
+      "cycle": "meta",
+      "phase": "prove",
+      "started_at": "2026-09-11T16:04:24.199532Z",
+      "finished_at": "2026-09-11T16:04:24.301474Z",
+      "gate_state": "green",
+      "receipts": [
+        "tdd/04-engine-receipt.json",
+        "tdd/04-skin-receipt.json"
+      ],
+      "violations": [],
+      "refs": {
+        "engine_receipt": "tdd/04-engine-receipt.json",
+        "skin_receipt": "tdd/04-skin-receipt.json",
+        "contract_schema": null
+      },
+      "result": "baseline",
+      "behaviors": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A9",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8"
+      ],
+      "stopped_at": null,
+      "fingerprints": {
+        "A1": {
+          "subject": "69faf2c7e251184da9b4b9987ea48f42e510cd7003d5bc5305695905d1548f1a",
+          "test": "4e9f881cab5381acdeffea5c6757fbdcd29f14f0c3c1dfd496fc3c829436e925"
+        },
+        "A2": {
+          "subject": "af7e96f043679822d805914bbf47edbc3421607e44e6a4ccabb51fd7e73fbd1d",
+          "test": "e034cf1e70926693e8a650bd12b971befcfc24bd073a75217139db88cad75195"
+        },
+        "A3": {
+          "subject": "b085992cc77809b26c6f33f698ea22ea32d9dec29e43118c5471f0c43af98502",
+          "test": "592e7cf452686e02631aeefbdb76917e3ad67da2d97b42021ff92c4e59952e5b"
+        },
+        "A4": {
+          "subject": "ecdd1c56290c0fa0fbbec33f3d297027429e7c41424aa3cf3a737abdb39e6e46",
+          "test": "30e51e5c3cf58b5b24f8c0d5996da6fc38f900159575f8c9aa4445a6e5a7e60b"
+        },
+        "A5": {
+          "subject": "792e30fdb73fff72c86d98082e5ff9a0a7eb309e5defaa41887287830f2d4ace",
+          "test": "060a9bf504dca6527eadc3dac2c61fc1b3c3387df31a81a49541068c8f60225a"
+        },
+        "A6": {
+          "subject": "b63162ad07f92ffc246536259721d112bd7bbf3fc5c16904c681127678145e7a",
+          "test": "23526042535a48c1c84fc67682efcfa28220793208722a565c1bf82acee766a6"
+        },
+        "A7": {
+          "subject": "4007f4109111d6cb2df27e14b14c7a9ed93106c564d7f9a99c77bf6068c0b80a",
+          "test": "26e5f99e9144c0bb522a4b2a0159f8cbfc8727db7c6a37daf846ae9376af9440"
+        },
+        "A8": {
+          "subject": "0e2fb719d3cae8ef4a857cb09dd25f80d7d7b7b93a92bed47fca3fb4e8c5f2df",
+          "test": "469f1269309920836150b28a7853481df0a1bda9ed1e92e960810fe429aff2fa"
+        },
+        "A9": {
+          "subject": "8ed5b6e776cc8962f8f41acb56c66109396d902388864c4863267e6485f5d7db",
+          "test": "25a5b2098cc64655b4692d4dcd37821b38502edb46faca142b4424c1b8db515c"
+        },
+        "U1": {
+          "subject": "381e0a0e832f2513f9c90346cbc536b60b8b1108dbab8fe084e194d2191aa332",
+          "test": "fe1eeabb247df8771717453637174c512810b2e1d8fee834a7452a5c2bc42e1f"
+        },
+        "U2": {
+          "subject": "2cf77a077d28d2e4736b5c589eb03b66d711697fcd3f8ecd4d68c06965399bc6",
+          "test": "ea863c5db4f9fa26525ec9b27c99c378f0b3140db03585454834cae2da885547"
+        },
+        "U3": {
+          "subject": "6d786c48c9bf66d0ba4ab2439f95513349064ba4d09a60b57bbc8be5222410f0",
+          "test": "fd05e077b44ed8e22dbcadd292a800df746c3252387277b0f761d2127d5c1078"
+        },
+        "U4": {
+          "subject": "5fae8a068095c10be31d727d51c57402fb048ba34a4e56bc30b07dc10e30ed16",
+          "test": "4072954816a0e04a0f2d9ee990d5505c15a947fdbddad71150c60c236965e9d6"
+        },
+        "U5": {
+          "subject": "82b5eda1c1f7b90e0a65ab0f1aba56b0f3c447a0526d15f8a67b909b186594f6",
+          "test": "70952ea8a6d5b83a73b2667eb7da457ade2d58da530248ec420f4c3add8879f8"
+        },
+        "U6": {
+          "subject": "dcdfcf2ad27523eea42345b2cd09235f0759d06e5179c6bb39eacf0af128a6b5",
+          "test": "d02e07dd53551939b3ad0e36f9af9fda58ad6316e9988f3248ec6014723321f0"
+        },
+        "U7": {
+          "subject": "0c7aff2f60ec034b84940980ceb3393c6d811498a9574739a0403ef2a5ae2f36",
+          "test": "615a98a0b10f97b64dacf342264d58527a20abaee7ade8cb530e7d07d4215a1c"
+        },
+        "U8": {
+          "subject": "fb482e1bbec4c7847f80946d1fb1888e9ef3ec561f87f721f00abf156bddacb3",
+          "test": "2f5915c2235e369f68301cd1976d6ede7924cc2e4fbf1899266696211ab97d12"
+        }
+      }
+    }
+  ]
+}

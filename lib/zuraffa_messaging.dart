@@ -19,3 +19,6 @@ export 'src/data/transport/in_memory_transport.dart';
 export 'src/domain/entities/enums/message_delivery_state.dart';
 export 'src/domain/entities/message/message.dart';
 export 'src/messaging_service.dart';
+export 'src/platform/messaging_bridge.dart';
+export 'src/platform/messaging_channel_contract.dart';
+export 'src/platform/bridge_transport.dart';

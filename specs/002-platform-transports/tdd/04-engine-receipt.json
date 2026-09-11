@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "feature": "002-platform-transports",
+  "lane": "engine",
+  "verdict": "green",
+  "result": "complete",
+  "behaviors": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "U1",
+    "U2",
+    "U3",
+    "U4",
+    "U5",
+    "U6",
+    "U7",
+    "U8"
+  ],
+  "counts": {
+    "total": 17,
+    "pending": 0,
+    "red": 0,
+    "green": 0,
+    "done": 17
+  },
+  "stopped_at": null,
+  "at": "2026-09-11T16:03:46.386508Z"
+}
