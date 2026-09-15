@@ -4,6 +4,7 @@ pubspec.lock
 *.iml
 .DS_Store
 build/
+coverage/
 .zfa/
 .zfa.json
 worktrees/

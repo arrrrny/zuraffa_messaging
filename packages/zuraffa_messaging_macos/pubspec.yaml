@@ -1,11 +1,41 @@
 name: zuraffa_messaging_macos
-description: macOS platform package for zuraffa_messaging — the native messaging-store plugin (Swift) plus the contract conformance kit.
+description: >-
+  macOS implementation of zuraffa_messaging — the native messaging-store
+  plugin (Swift, UserDefaults) plus the contract conformance kit.
 version: 0.1.0
-publish_to: none
+homepage: https://zuraffa.com
 
 environment:
   sdk: ^3.11.0
+  flutter: ">=3.41.0"
+
+flutter:
+  plugin:
+    implements: zuraffa_messaging
+    platforms:
+      macos:
+        pluginClass: ZuraffaMessagingPlugin
 
 dependencies:
+  flutter:
+    sdk: flutter
+  zuraffa_messaging: ^0.1.0
+
+dependency_overrides:
+  # Local development only — resolve the app-facing package to this
+  # checkout; stripped on publish.
   zuraffa_messaging:
-    path: ../../
+    path: ../zuraffa_messaging
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+repository: https://github.com/arrrrny/zuraffa_messaging
+issue_tracker: https://github.com/arrrrny/zuraffa_messaging/issues
+
+topics:
+  - messaging
+  - macos
+  - zuraffa

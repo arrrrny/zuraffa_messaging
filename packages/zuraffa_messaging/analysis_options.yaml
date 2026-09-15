@@ -1,0 +1,11 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  exclude:
+    # Archival zfa tdd subjects — the `subject_a1` naming and same-dir
+    # sibling imports are part of the generated TDD provenance, not
+    # shipped API.
+    - specs/**
+    # zfa tdd generated tests — frozen by the spec's mutation audit;
+    # their await-on-Object idioms are generator output.
+    - test/tdd/**

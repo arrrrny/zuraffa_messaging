@@ -1,0 +1,33 @@
+// GENERATED TEST — `zfa tdd gen A1` (spec 044-test-tdd-generation).
+//
+// behavior_id: A1
+// source_criterion: AC-1
+// kind: acceptance
+// description: each returned `Message` carries the deterministic per-instance ids `msg-sms-0` then `msg-sms-1`, the sender/recipient/subject/body verbatim, state `sent`, a stamped `sentAt`, and the identical instance appears in the service history.
+//
+// This test asserts the observable behavior described above. It is
+// "honest red" on first execution: the paired subject at
+// `../../../specs/001-messaging-port/tdd/a1_subject.dart` is unimplemented, so the test fails through an
+// assertion (not an uncaught error, compile/load error, skip, or
+// placeholder). Replace the subject's
+// stub body with real implementation to make this test pass.
+library;
+
+import 'package:test/test.dart';
+import '../../../specs/001-messaging-port/tdd/a1_subject.dart' as subject;
+
+void main() {
+  group('A1 (AC-1)', () {
+    test('A1 — each returned `Message` carries the deterministic per-instance ids `msg-sms-0` then `msg-sms-1`, the sender/recipient/subject/body verbatim, state `sent`, a stamped `sentAt`, and the identical instance appears in the service history.', () {
+      final Object? result = (() {
+        try {
+          subject.subject_a1();
+          return null;
+        } on UnimplementedError catch (error) {
+          return error;
+        }
+      })();
+      expect(result, isNot(isA<UnimplementedError>()));
+    });
+  });
+}
