@@ -244,25 +244,28 @@ void main() {
       expect(result.errorOrNull!.message, contains('id'));
     });
 
-    test('U16: markRead routes by the longest matching channel prefix', () async {
-      final sms = InMemoryTransport('sms');
-      final smsOld = InMemoryTransport('sms-old');
-      final messaging = MessagingService([sms, smsOld]);
+    test(
+      'U16: markRead routes by the longest matching channel prefix',
+      () async {
+        final sms = InMemoryTransport('sms');
+        final smsOld = InMemoryTransport('sms-old');
+        final messaging = MessagingService([sms, smsOld]);
 
-      final message = (await messaging.send(
-        'sms-old',
-        _outbound(),
-        context,
-      )).valueOrNull!;
-      expect(message.id, startsWith('msg-sms-old-'));
+        final message = (await messaging.send(
+          'sms-old',
+          _outbound(),
+          context,
+        )).valueOrNull!;
+        expect(message.id, startsWith('msg-sms-old-'));
 
-      expect(
-        (await messaging.markRead(message.id, context)).valueOrNull,
-        isTrue,
-      );
-      expect(smsOld.acknowledged, [message.id]);
-      expect(sms.acknowledged, isEmpty);
-    });
+        expect(
+          (await messaging.markRead(message.id, context)).valueOrNull,
+          isTrue,
+        );
+        expect(smsOld.acknowledged, [message.id]);
+        expect(sms.acknowledged, isEmpty);
+      },
+    );
 
     test('U17: platform(undeliverable) and undeliverable() agree on the '
         'network reason', () {
@@ -281,7 +284,8 @@ void main() {
     });
   });
 
-  group('entity contracts (FR-009)', () {    test('U13: MessageDeliveryState exposes exactly the seven lifecycle '
+  group('entity contracts (FR-009)', () {
+    test('U13: MessageDeliveryState exposes exactly the seven lifecycle '
         'states', () {
       expect(MessageDeliveryState.values.map((s) => s.name), [
         'queued',

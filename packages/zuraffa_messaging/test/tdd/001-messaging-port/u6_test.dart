@@ -15,8 +15,8 @@ library;
 
 import 'package:test/test.dart';
 import 'package:zuraffa_messaging/zuraffa_messaging.dart';
-import '../../../specs/001-messaging-port/tdd/u6_subject.dart'
-    show service;
+
+import '../../../specs/001-messaging-port/tdd/u6_subject.dart' show service;
 import '../../../specs/001-messaging-port/tdd/u6_subject.dart' as subject;
 
 void main() {
@@ -39,17 +39,11 @@ void main() {
 
       final history = service.history;
       expect(history.map((m) => m.body), ['first', 'second']);
-      expect(
-        () => history.add(history.first),
-        throwsUnsupportedError,
-      );
+      expect(() => history.add(history.first), throwsUnsupportedError);
 
       final channels = service.channels;
       expect(channels, contains('sms'));
-      expect(
-        () => (channels as dynamic).add('email'),
-        throwsUnsupportedError,
-      );
+      expect(() => (channels as dynamic).add('email'), throwsUnsupportedError);
 
       final replacement = InMemoryTransport('sms');
       service.register(replacement);
@@ -61,12 +55,16 @@ void main() {
           body: 'third',
         ),
       );
-      expect(history.map((m) => m.body), ['first', 'second'],
-          reason: 'earlier snapshots never observe later sends');
-      expect(service.history.map((m) => m.body),
-          ['first', 'second', 'third']);
-      expect(channels, contains('sms'),
-          reason: 'channels snapshot stable under replacement');
+      expect(history.map((m) => m.body), [
+        'first',
+        'second',
+      ], reason: 'earlier snapshots never observe later sends');
+      expect(service.history.map((m) => m.body), ['first', 'second', 'third']);
+      expect(
+        channels,
+        contains('sms'),
+        reason: 'channels snapshot stable under replacement',
+      );
     });
   });
 }

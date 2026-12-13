@@ -23,8 +23,7 @@
 // ignore_for_file: non_constant_identifier_names
 library;
 
-import 'u1_subject.dart'
-    as anchor0;
+import 'u1_subject.dart' as anchor0;
 
 /// Subject for behavior A8, composed against the
 /// feature's unit subject anchors by the generation pipeline.
