@@ -1,5 +1,11 @@
 # Changelog
 
+## 8.0.0-dev.37
+
+- Align onto `zuraffa_core` 8.0.0-dev.37 and Zorphy 3.8.2; drop the emergency
+  `zorphy_annotation` 3.6.2 override and `<3.7.0` upper bound, and regenerate
+  the `Message` Zorphy part against `zorphy` 3.8.2.
+
 ## 0.1.0
 
 - Initial release: channel-routed `MessagingService`, the

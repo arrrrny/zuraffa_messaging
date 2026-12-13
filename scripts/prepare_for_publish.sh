@@ -12,8 +12,28 @@ if [ "$#" -eq 0 ]; then
 else
     VERSION=$1
 fi
-if ! [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-    echo -e "${RED}Version must be semver (X.Y.Z)${NC}"; exit 1
+# Accept the fleet's prerelease line too: X.Y.Z[-<prerelease>][+<build>]
+# (e.g. 8.0.0-dev.37) — pub.dev publishes prereleases, so the gate must not
+# reject the documented release line (mirrors arrrrny/zuraffa_subscriptions#7).
+# Semver identifiers are dot-separated [0-9A-Za-z-]+ runs (hyphens allowed,
+# build metadata after '+'); a leading-zero numeric prerelease identifier
+# (1.0.0-01) is invalid and is rejected below.
+SEMVER_RE='^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'
+if ! [[ $VERSION =~ $SEMVER_RE ]]; then
+    echo -e "${RED}Version must be semver (X.Y.Z[-<prerelease>][+<build>])${NC}"; exit 1
+fi
+PRERELEASE=""
+if [[ $VERSION == *-* ]]; then
+    PRERELEASE="${VERSION#*-}"
+    PRERELEASE="${PRERELEASE%%+*}"
+fi
+if [ -n "$PRERELEASE" ]; then
+    IFS='.' read -r -a PRERELEASE_IDENTS <<< "$PRERELEASE"
+    for ident in "${PRERELEASE_IDENTS[@]}"; do
+        if [ "${#ident}" -gt 1 ] && [[ $ident =~ ^0[0-9]+$ ]]; then
+            echo -e "${RED}Version must be semver: leading-zero numeric prerelease identifier '$ident'${NC}"; exit 1
+        fi
+    done
 fi
 BRANCH="publish-$VERSION"
 ROOT_DIR="$(pwd)"

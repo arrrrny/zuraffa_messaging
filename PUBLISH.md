@@ -18,7 +18,7 @@
 - **Pre-publish**: `./scripts/prepare_for_publish.sh <version>` — creates `publish-<version>` branch, bumps all package versions + in-family constraints, propagates the root CHANGELOG entry into each package, commits
 - **Publish**: `./scripts/publish.sh` — dry-run + publish per package in order, waits for pub.dev propagation (needs dart/flutter on PATH)
 - **Post-publish**: `./scripts/push_to_master.sh -f` — merges the publish branch to master, tags, pushes, deletes the branch
-- **Restore dev**: not needed — `dependency_overrides` are stripped by pub on publish; nothing to convert back
+- **Restore dev**: `./scripts/restore_dev_setup.sh` writes the untracked `pubspec_overrides.yaml` path overrides each adapter needs to resolve the sibling `zuraffa_messaging` checkout locally before the family is published. Run it after cloning; the file is gitignored and dev-only
 
 ## Workflow
 
@@ -30,7 +30,7 @@
 
 ## Notes
 
-- `zikzak`-style sibling path overrides never need converting: pub ignores `dependency_overrides` when publishing.
+- Sibling path overrides never need converting: they live in the untracked `pubspec_overrides.yaml` written by `restore_dev_setup.sh`, so the committed manifests (and anything pub publishes) carry hosted constraints only.
 - Sibling packages fail `dart pub publish --dry-run` until their hosted in-family dependencies exist on pub.dev — publish in order and each dry-run goes green in turn.
 - pub.dev's new-package rate limit can block first publishes of a whole family at once — re-run `publish.sh` later; it is idempotent.
 - The platform adapters are Flutter plugin packages (native Kotlin/Swift halves); `dart pub publish` validates them server-side like any other package.

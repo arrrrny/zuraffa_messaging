@@ -1,5 +1,13 @@
 # Changelog
 
+## 8.0.0-dev.37
+
+- Align the federated family onto `zuraffa_core` 8.0.0-dev.37 and Zorphy 3.8.2:
+  drop the emergency `zorphy_annotation` 3.6.2 overrides and `<3.7.0` upper
+  bounds left over from the zuraffa_core 8.0.0-dev.34 window, and regenerate
+  the Zorphy parts against `zorphy` 3.8.2. `prepare_for_publish.sh` now accepts
+  the fleet's `X.Y.Z-dev.N` release line.
+
 ## 0.1.0
 
 - Initial release of the `zuraffa_messaging` federated family: the

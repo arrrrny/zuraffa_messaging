@@ -2,7 +2,7 @@ name: zuraffa_messaging_macos
 description: >-
   macOS implementation of zuraffa_messaging — the native messaging-store
   plugin (Swift, UserDefaults) plus the contract conformance kit.
-version: 0.1.0
+version: 8.0.0-dev.37
 homepage: https://zuraffa.com
 
 environment:
@@ -19,19 +19,8 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
-  zuraffa_core: ^8.0.0-dev.33
-  zuraffa_messaging: ^0.1.0
-
-dependency_overrides:
-  # Federated monorepo: the published zuraffa_messaging 0.1.0 still pins the
-  # v6 stack (zorphy_annotation ^2.3.0) and cannot resolve beside
-  # zuraffa_core 8.x. The sibling checkout IS the v8-compatible package.
-  zuraffa_messaging:
-    path: ../zuraffa_messaging
-  # Upstream incompatibility (arrrrny/zuraffa_core#309): zuraffa_core does
-  # not compile against zorphy_annotation 3.7.0. Pin the last compatible
-  # annotation until the core republishes.
-  zorphy_annotation: 3.6.2
+  zuraffa_core: ^8.0.0-dev.37
+  zuraffa_messaging: ^8.0.0-dev.37
 
 dev_dependencies:
   flutter_test:
