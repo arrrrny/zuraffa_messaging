@@ -27,9 +27,10 @@
 // ignore_for_file: non_constant_identifier_names
 library;
 
+import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_messaging/zuraffa_messaging.dart';
-import 'u1_subject.dart'
-    show ScriptedBridge;
+
+import 'u1_subject.dart' show ScriptedBridge;
 
 /// Subject for behavior U2 — declared contract:
 /// `send(OutboundMessage) -> Message`.
@@ -53,5 +54,8 @@ final BridgeTransport u2Transport = BridgeTransport('sms', u2Bridge);
 /// Hand-implemented (issue #1308 hand-delta seam): sends through the
 /// real [BridgeTransport] over the scripted bridge.
 Object? subject_u2(Object? outboundmessage) {
-  return u2Transport.send(outboundmessage! as OutboundMessage);
+  return u2Transport.send(
+    outboundmessage! as OutboundMessage,
+    ZfaContext.root(),
+  );
 }

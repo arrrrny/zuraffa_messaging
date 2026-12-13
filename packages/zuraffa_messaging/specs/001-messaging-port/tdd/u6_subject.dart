@@ -27,6 +27,7 @@
 // ignore_for_file: non_constant_identifier_names
 library;
 
+import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_messaging/zuraffa_messaging.dart';
 
 /// Subject for behavior U6 — declared contract:
@@ -44,5 +45,9 @@ MessagingService get service => _service;
 InMemoryTransport get transport => _transport;
 
 Object? subject_u6(String text, Object? outboundmessage) {
-  return _service.send(text, outboundmessage! as OutboundMessage);
+  return _service.send(
+    text,
+    outboundmessage! as OutboundMessage,
+    ZfaContext.root(),
+  );
 }

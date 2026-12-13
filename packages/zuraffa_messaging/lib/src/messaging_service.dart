@@ -1,7 +1,7 @@
-import 'package:get_it/get_it.dart';
-import 'package:zuraffa/zuraffa.dart';
+import 'package:zuraffa_core/runtime.dart';
 
 import 'domain/entities/message/message.dart';
+import 'domain/failure/messaging_failures.dart';
 import 'domain/transport/message_transport.dart';
 
 export 'domain/transport/message_transport.dart';
@@ -9,16 +9,29 @@ export 'domain/transport/message_transport.dart';
 /// The app-facing messaging facade: channel-routed sending over the
 /// registered transports, message history, and read receipts.
 ///
-/// ```dart
-/// final messaging = MessagingService()
-///   ..register(InMemoryTransport('sms'))
-///   ..register(InMemoryTransport('push'));
+/// Transports are constructor-injected (or registered later); every call
+/// takes the ambient [ZfaContext] and answers a typed [Result]:
 ///
-/// final message = await messaging.send('sms', OutboundMessage(
-///   senderId: 'app', recipientId: '+90555…', body: 'Code 1234'));
-/// await messaging.markRead(message.id);
+/// ```dart
+/// final messaging = MessagingService([InMemoryTransport('sms')]);
+/// final result = await messaging.send(
+///   'sms',
+///   OutboundMessage(senderId: 'app', recipientId: '+1555…', body: 'Code 1234'),
+///   ZfaContext.root(),
+/// );
+/// result.fold(
+///   (message) => print('sent ${message.id}'),
+///   (failure) => print('failed: ${failure.message}'),
+/// );
 /// ```
 class MessagingService {
+  /// Creates the facade, optionally with its transports injected.
+  MessagingService([Iterable<MessageTransport> transports = const []]) {
+    for (final transport in transports) {
+      register(transport);
+    }
+  }
+
   /// Transports by channel.
   final Map<String, MessageTransport> _transports = {};
 
@@ -34,37 +47,62 @@ class MessagingService {
   /// The registered channels.
   Iterable<String> get channels => List.unmodifiable(_transports.keys);
 
-  /// Sends [message] through the transport registered for [channel];
-  /// throws [MessagingException.noTransport] when none is registered and
-  /// surfaces transport undeliverability verbatim.
-  Future<Message> send(String channel, OutboundMessage message) async {
+  /// Sends [message] through the transport registered for [channel].
+  ///
+  /// An [Err] carries [MessagingFailures.noTransport] when none is
+  /// registered, otherwise the transport's own failure. Only an [Ok] enters
+  /// the [history].
+  Future<Result<Message, AppFailure>> send(
+    String channel,
+    OutboundMessage message,
+    ZfaContext context,
+  ) async {
     final transport = _transports[channel];
     if (transport == null) {
-      throw MessagingException.noTransport(channel);
+      return Err(MessagingFailures.noTransport(channel));
     }
-    final sent = await transport.send(message);
-    _history.add(sent);
-    return sent;
+    final result = await transport.send(message, context);
+    final sent = result.valueOrNull;
+    if (sent != null) _history.add(sent);
+    return result;
   }
 
   /// Marks [messageId] read via the transport that sent it (best-effort:
-  /// returns false when the message is unknown).
-  Future<bool> markRead(String messageId) async {
-    final message = _history.where((m) => m.id == messageId).firstOrNull;
-    if (message == null) return false;
-    final transport = _transports.values
-        .where((t) => message.id.startsWith('msg-${t.channel}-'))
-        .firstOrNull;
-    if (transport == null) return false;
-    return transport.acknowledge(messageId);
+  /// the [Ok] carries false when the message is unknown).
+  Future<Result<bool, AppFailure>> markRead(
+    String messageId,
+    ZfaContext context,
+  ) async {
+    Message? message;
+    for (final candidate in _history) {
+      if (candidate.id == messageId) {
+        message = candidate;
+        break;
+      }
+    }
+    if (message == null) return const Ok(false);
+
+    MessageTransport? transport;
+    // Longest channel first: `msg-sms-old-0` must route to `sms-old`, not to
+    // the shorter `sms` prefix.
+    final candidates = _transports.values.toList()
+      ..sort((a, b) => b.channel.length.compareTo(a.channel.length));
+    for (final candidate in candidates) {
+      if (message.id.startsWith('msg-${candidate.channel}-')) {
+        transport = candidate;
+        break;
+      }
+    }
+    if (transport == null) return const Ok(false);
+    return transport.acknowledge(messageId, context);
   }
 
   /// Every message successfully sent through this service.
   List<Message> get history => List.unmodifiable(_history);
-}
 
-/// Registers the messaging stack onto [getIt]. Transports are
-/// registered on the service after construction.
-void registerMessagingDependencies(GetIt getIt) {
-  getIt.registerLazySingleton<MessagingService>(MessagingService.new);
+  /// Releases the registered transports and history. Idempotent.
+  void dispose() {
+    _transports.clear();
+    _history.clear();
+  }
 }

@@ -1,5 +1,8 @@
+import 'package:zuraffa_core/runtime.dart';
+
 import '../domain/entities/enums/message_delivery_state.dart';
 import '../domain/entities/message/message.dart';
+import '../domain/failure/messaging_failures.dart';
 import '../domain/transport/message_transport.dart';
 import 'messaging_bridge.dart';
 import 'messaging_channel_contract.dart';
@@ -8,11 +11,11 @@ import 'messaging_channel_contract.dart';
 /// [MessagingBridge] — the platform-package transport. One instance
 /// per messaging channel; the method-channel name is the contract's.
 ///
-/// Failures: a bridge error with code `undeliverable` surfaces as the
-/// typed `MessagingException.undeliverable` with the recipient
-/// verbatim; every other failure propagates verbatim; a reply that
-/// does not decode raises the typed `MessagingException` with code
-/// `invalid_platform_response` naming the offending field.
+/// Failures are mapped at this boundary into typed [AppFailure]s: a
+/// bridge `undeliverable` carries the recipient verbatim; every other
+/// bridge error maps through [MessagingFailures.platform]; a reply that
+/// does not decode is an `invalid_platform_response` naming the
+/// offending field.
 class BridgeTransport implements MessageTransport {
   @override
   final String channel;
@@ -22,8 +25,11 @@ class BridgeTransport implements MessageTransport {
   BridgeTransport(this.channel, this.bridge);
 
   @override
-  Future<Message> send(OutboundMessage message) async {
-    final record = await _invoke('send', {
+  Future<Result<Message, AppFailure>> send(
+    OutboundMessage message,
+    ZfaContext context,
+  ) async {
+    final reply = await _invoke('send', {
       'channel': channel,
       'senderId': message.senderId,
       'recipientId': message.recipientId,
@@ -31,96 +37,142 @@ class BridgeTransport implements MessageTransport {
       'body': message.body,
       'metadata': message.metadata,
     });
-    return _decodeRecord(record, context: 'send reply');
+    return reply.flatMap(
+      (record) => _decodeRecord(record, context: 'send reply'),
+    );
   }
 
   @override
-  Future<bool> acknowledge(String messageId) async {
-    final applied = await _invoke('acknowledge', {'messageId': messageId});
-    if (applied is bool) return applied;
-    throw MessagingException(
-      'invalid_platform_response',
-      'acknowledge reply for "$messageId" is not a bool: $applied',
-    );
+  Future<Result<bool, AppFailure>> acknowledge(
+    String messageId,
+    ZfaContext context,
+  ) async {
+    final reply = await _invoke('acknowledge', {'messageId': messageId});
+    return reply.flatMap((applied) {
+      if (applied is bool) return Ok<bool, AppFailure>(applied);
+      return Err(
+        MessagingFailures.invalidPlatformResponse(
+          'acknowledge reply for "$messageId" is not a bool: $applied',
+        ),
+      );
+    });
   }
 
   /// Scripts a blocked recipient on the native store (the native side
   /// answers later sends with the `undeliverable` error code).
-  Future<void> blockRecipient(String recipient) async {
-    await _invoke('blockRecipient', {'recipient': recipient});
+  Future<Result<void, AppFailure>> blockRecipient(String recipient) async {
+    final reply = await _invoke('blockRecipient', {'recipient': recipient});
+    return reply.isErr
+        ? Err(reply.errorOrNull!)
+        : const Ok<void, AppFailure>(null);
   }
 
   /// The native send log, decoded in native order.
-  Future<List<Message>> sentLogs() async {
-    final records = await _invoke('sent', null);
-    if (records is! List) {
-      throw MessagingException(
-        'invalid_platform_response',
-        'sent reply is not a list: $records',
-      );
-    }
-    return [
-      for (final record in records) _decodeRecord(record, context: 'sent log'),
-    ];
+  Future<Result<List<Message>, AppFailure>> sentLogs() async {
+    final reply = await _invoke('sent', null);
+    return reply.flatMap((records) {
+      if (records is! List) {
+        return Err(
+          MessagingFailures.invalidPlatformResponse(
+            'sent reply is not a list: $records',
+          ),
+        );
+      }
+      final decoded = <Message>[];
+      for (final record in records) {
+        final result = _decodeRecord(record, context: 'sent log');
+        if (result.isErr) return Err(result.errorOrNull!);
+        decoded.add(result.valueOrNull!);
+      }
+      return Ok<List<Message>, AppFailure>(decoded);
+    });
   }
 
   /// Clears the native store (test/dev harness).
-  Future<void> reset() => _invoke('reset', null);
+  Future<Result<void, AppFailure>> reset() async {
+    final reply = await _invoke('reset', null);
+    return reply.isErr
+        ? Err(reply.errorOrNull!)
+        : const Ok<void, AppFailure>(null);
+  }
 
-  Future<Object?> _invoke(String method, Object? arguments) async {
+  Future<Result<Object?, AppFailure>> _invoke(
+    String method,
+    Object? arguments,
+  ) async {
     try {
-      return await bridge.invoke(method, arguments);
+      return Ok(await bridge.invoke(method, arguments));
     } on MessagingBridgeException catch (error) {
       if (error.code == 'undeliverable') {
         final recipient = arguments is Map
             ? arguments['recipientId'] ?? arguments['recipient']
             : null;
-        throw MessagingException.undeliverable('$recipient', error.message);
+        return Err(
+          MessagingFailures.undeliverable('$recipient', error.message),
+        );
       }
-      rethrow;
+      return Err(MessagingFailures.platform(error.code, error.message));
+    } catch (error, stackTrace) {
+      return Err(AppFailure.from(error, stackTrace));
     }
   }
 
-  Message _decodeRecord(Object? record, {required String context}) {
+  Result<Message, AppFailure> _decodeRecord(
+    Object? record, {
+    required String context,
+  }) {
     if (record is! Map) {
-      throw MessagingException(
-        'invalid_platform_response',
-        '$context is not a record map: $record',
+      return Err(
+        MessagingFailures.invalidPlatformResponse(
+          '$context is not a record map: $record',
+        ),
       );
     }
     for (final field in MessagingChannelContract.shared.recordFields) {
       if (!record.containsKey(field)) {
-        throw MessagingException(
-          'invalid_platform_response',
-          '$context is missing "$field"',
+        return Err(
+          MessagingFailures.invalidPlatformResponse(
+            '$context is missing "$field"',
+          ),
+        );
+      }
+      if (field != 'sentAt' && field != 'state' && record[field] is! String) {
+        return Err(
+          MessagingFailures.invalidPlatformResponse(
+            '$context carries non-string "$field": ${record[field]}',
+          ),
         );
       }
     }
     final Object? stateName = record['state'];
-    final MessageDeliveryState state;
-    try {
-      state = MessageDeliveryState.values.byName('$stateName');
-    } on ArgumentError {
-      throw MessagingException(
-        'invalid_platform_response',
-        '$context carries unknown delivery state "$stateName"',
+    final MessageDeliveryState? state = stateName is String
+        ? MessageDeliveryState.values.asNameMap()[stateName]
+        : null;
+    if (state == null) {
+      return Err(
+        MessagingFailures.invalidPlatformResponse(
+          '$context carries unknown delivery state "$stateName"',
+        ),
       );
     }
     final Object? sentAt = record['sentAt'];
     if (sentAt is! int) {
-      throw MessagingException(
-        'invalid_platform_response',
-        '$context carries non-int "sentAt": $sentAt',
+      return Err(
+        MessagingFailures.invalidPlatformResponse(
+          '$context carries non-int "sentAt": $sentAt',
+        ),
       );
     }
-    return Message(
-      id: '${record['id']}',
-      senderId: '${record['senderId']}',
-      recipientId: '${record['recipientId']}',
-      subject: '${record['subject']}',
-      body: '${record['body']}',
-      sentAt: sentAt,
-      state: state,
+    return Ok(
+      Message.fromTrusted(
+        id: '${record['id']}',
+        senderId: '${record['senderId']}',
+        recipientId: '${record['recipientId']}',
+        subject: '${record['subject']}',
+        body: '${record['body']}',
+        sentAt: sentAt,
+        state: state,
+      ),
     );
   }
 }

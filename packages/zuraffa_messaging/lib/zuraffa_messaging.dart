@@ -7,17 +7,22 @@
 /// name, and transports stay swappable per channel.
 ///
 /// ```dart
-/// final messaging = MessagingService()
-///   ..register(InMemoryTransport('sms'));
-/// final message = await messaging.send('sms', OutboundMessage(
-///     senderId: 'app', recipientId: '+1555…', body: 'Code 1234'));
+/// final messaging = MessagingService([InMemoryTransport('sms')]);
+/// final result = await messaging.send(
+///   'sms',
+///   const OutboundMessage(
+///       senderId: 'app', recipientId: '+1555…', body: 'Code 1234'),
+///   ZfaContext.root(),
+/// );
 /// ```
 library;
 
+export 'src/domain/failure/messaging_failures.dart';
 export 'src/domain/transport/message_transport.dart';
 export 'src/data/transport/in_memory_transport.dart';
 export 'src/domain/entities/enums/message_delivery_state.dart';
 export 'src/domain/entities/message/message.dart';
+export 'src/messaging_module.dart';
 export 'src/messaging_service.dart';
 export 'src/platform/messaging_bridge.dart';
 export 'src/platform/messaging_channel_contract.dart';

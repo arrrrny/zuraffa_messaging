@@ -1,5 +1,8 @@
+import 'package:zuraffa_core/runtime.dart';
+
 import '../../domain/entities/enums/message_delivery_state.dart';
 import '../../domain/entities/message/message.dart';
+import '../../domain/failure/messaging_failures.dart';
 import '../../domain/transport/message_transport.dart';
 
 /// Pure-Dart transport (test/dev): records sends, scripts outcomes.
@@ -22,14 +25,19 @@ class InMemoryTransport implements MessageTransport {
   InMemoryTransport(this.channel);
 
   @override
-  Future<Message> send(OutboundMessage message) async {
+  Future<Result<Message, AppFailure>> send(
+    OutboundMessage message,
+    ZfaContext context,
+  ) async {
     if (blockedRecipients.contains(message.recipientId)) {
-      throw MessagingException.undeliverable(
-        message.recipientId,
-        'recipient is blocked on this transport',
+      return Err(
+        MessagingFailures.undeliverable(
+          message.recipientId,
+          'recipient is blocked on this transport',
+        ),
       );
     }
-    final sent_ = Message(
+    final sent_ = Message.fromTrusted(
       id: 'msg-$channel-${_sequence++}',
       senderId: message.senderId,
       recipientId: message.recipientId,
@@ -39,12 +47,15 @@ class InMemoryTransport implements MessageTransport {
       state: MessageDeliveryState.sent,
     );
     sent.add(sent_);
-    return sent_;
+    return Ok(sent_);
   }
 
   @override
-  Future<bool> acknowledge(String messageId) async {
+  Future<Result<bool, AppFailure>> acknowledge(
+    String messageId,
+    ZfaContext context,
+  ) async {
     acknowledged.add(messageId);
-    return true;
+    return const Ok(true);
   }
 }

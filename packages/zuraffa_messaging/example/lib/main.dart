@@ -3,20 +3,21 @@
 //
 // Two in-memory transports (sms, push) are registered on the
 // [MessagingService] — the panels exercise: send (per-channel), the
-// sent-history feed, markRead (per message), and the verbatim
-// `no_transport` error when a channel has no registered transport.
-// Errors surface verbatim in the banner.
+// sent-history feed, markRead (per message), and the typed
+// `no_transport` failure when a channel has no registered transport.
+// Failures surface in the banner.
 library;
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:get_it/get_it.dart';
+import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_messaging/zuraffa_messaging.dart';
 
 void main() {
-  final messaging = MessagingService()
-    ..register(InMemoryTransport('sms'))
-    ..register(InMemoryTransport('push'));
-  GetIt.instance.registerSingleton<MessagingService>(messaging);
+  final messaging = MessagingService([
+    InMemoryTransport('sms'),
+    InMemoryTransport('push'),
+  ]);
   runApp(ZuraffaMessagingExampleApp(initialService: messaging));
 }
 
@@ -29,7 +30,10 @@ class ZuraffaMessagingExampleApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'zuraffa_messaging example',
-      theme: ThemeData(colorSchemeSeed: const Color(0xFF7B61FF), useMaterial3: true),
+      theme: ThemeData(
+        colorSchemeSeed: const Color(0xFF7B61FF),
+        useMaterial3: true,
+      ),
       home: MessagingPage(service: initialService),
     );
   }
@@ -54,30 +58,34 @@ class _MessagingPageState extends State<MessagingPage> {
   @override
   void initState() {
     super.initState();
-    _messaging = widget.service ?? GetIt.instance<MessagingService>();
+    _messaging = widget.service ?? MessagingService();
   }
 
   Future<void> _send() async {
-    try {
-      setState(() => _error = null);
-      await _messaging.send(
-        _channel,
-        OutboundMessage(
-          senderId: 'example-app',
-          recipientId: _recipient.text.trim(),
-          body: _body.text.trim(),
-        ),
-      );
-      if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('message sent')));
-    } on MessagingException catch (error) {
-      setState(() => _error = '${error.code}: ${error.message}');
-    }
+    setState(() => _error = null);
+    final result = await _messaging.send(
+      _channel,
+      OutboundMessage(
+        senderId: 'example-app',
+        recipientId: _recipient.text.trim(),
+        body: _body.text.trim(),
+      ),
+      ZfaContext.root(),
+    );
+    if (!mounted) return;
+    result.fold(
+      (_) =>
+          ScaffoldMessenger.of(context)
+              .showSnackBar(const SnackBar(content: Text('message sent'))),
+      (failure) => setState(
+        () => _error = '${failure.code ?? 'failure'}: ${failure.message}',
+      ),
+    );
   }
 
   Future<void> _markRead(String messageId) async {
-    final read = await _messaging.markRead(messageId);
+    final result = await _messaging.markRead(messageId, ZfaContext.root());
+    final read = result.valueOrNull ?? false;
     if (!read) {
       setState(() => _error = 'unknown_message: markRead returned false');
       return;
@@ -114,13 +122,18 @@ class _MessagingPageState extends State<MessagingPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Transports',
-                      style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    'Transports',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 4),
-                  Text('registered channels: ${_messaging.channels.join(', ')}',
-                      key: const Key('channels')),
+                  Text(
+                    'registered channels: ${_messaging.channels.join(', ')}',
+                    key: const Key('channels'),
+                  ),
                   const Text(
-                      "send on 'email' to see the verbatim no_transport error"),
+                    "send on 'email' to see the typed no_transport failure",
+                  ),
                 ],
               ),
             ),
@@ -131,8 +144,10 @@ class _MessagingPageState extends State<MessagingPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Send message',
-                      style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    'Send message',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
                   DropdownButtonFormField<String>(
                     key: const Key('channel-picker'),
@@ -140,7 +155,10 @@ class _MessagingPageState extends State<MessagingPage> {
                     items: const [
                       DropdownMenuItem(value: 'sms', child: Text('sms')),
                       DropdownMenuItem(value: 'push', child: Text('push')),
-                      DropdownMenuItem(value: 'email', child: Text('email (no transport)')),
+                      DropdownMenuItem(
+                        value: 'email',
+                        child: Text('email (no transport)'),
+                      ),
                     ],
                     onChanged: (value) => setState(() => _channel = value!),
                     decoration: const InputDecoration(labelText: 'channel'),
@@ -171,11 +189,12 @@ class _MessagingPageState extends State<MessagingPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Sent history (${messages.length})',
-                      style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    'Sent history (${messages.length})',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   const SizedBox(height: 8),
-                  if (messages.isEmpty)
-                    const Text('nothing sent yet'),
+                  if (messages.isEmpty) const Text('nothing sent yet'),
                   for (final message in messages.reversed)
                     ListTile(
                       key: Key('message-${message.id}'),
@@ -187,7 +206,8 @@ class _MessagingPageState extends State<MessagingPage> {
                       ),
                       title: Text(message.body),
                       subtitle: Text(
-                          '→ ${message.recipientId} · ${message.state.name}'),
+                        '→ ${message.recipientId} · ${message.state.name}',
+                      ),
                       trailing: message.state == MessageDeliveryState.read
                           ? null
                           : TextButton(

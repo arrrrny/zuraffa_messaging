@@ -1,12 +1,16 @@
-// GENERATED SUBJECT — `zfa tdd gen U5` — hand-implemented
-// (issue #1308 hand-delta seam).
+// GENERATED STUB — `zfa tdd gen U5` (spec 044-test-tdd-generation).
+//
+// behavior_id: U5
+// source_criterion: FR-005, BridgeTransport.blockRecipient, BridgeTransport.sentLogs, BridgeTransport.reset
+// description: the bridge scripting surface returns typed Results.
+// ignore_for_file: non_constant_identifier_names
 library;
 
+import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_messaging/zuraffa_messaging.dart';
-import 'u1_subject.dart'
-    show ScriptedBridge;
 
-/// The bridge the U5 subject drives: replays the scripting replies.
+import 'u1_subject.dart' show ScriptedBridge;
+
 final ScriptedBridge u5Bridge = ScriptedBridge((method, arguments) {
   if (method == 'sent') {
     return [
@@ -33,17 +37,13 @@ final ScriptedBridge u5Bridge = ScriptedBridge((method, arguments) {
   return null;
 });
 
-/// The transport under test (channel `sms` over [u5Bridge]).
 final BridgeTransport u5Transport = BridgeTransport('sms', u5Bridge);
 
-/// Subject for behavior U5 — declared contract:
-/// `blockRecipient(String) -> void`.
-Future<void> subject_u5(String text) {
+Future<Result<void, AppFailure>> subject_u5(String text) {
   return u5Transport.blockRecipient(text);
 }
 
-/// Observes the native send log through the real surface.
-Future<List<Message>> subject_u5_sent_logs() => u5Transport.sentLogs();
+Future<Result<List<Message>, AppFailure>> subject_u5_sent_logs() =>
+    u5Transport.sentLogs();
 
-/// Clears the native store through the real surface.
-Future<void> subject_u5_reset() => u5Transport.reset();
+Future<Result<void, AppFailure>> subject_u5_reset() => u5Transport.reset();

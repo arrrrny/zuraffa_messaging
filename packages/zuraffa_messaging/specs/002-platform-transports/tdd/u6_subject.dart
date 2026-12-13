@@ -27,9 +27,10 @@
 // ignore_for_file: non_constant_identifier_names
 library;
 
+import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_messaging/zuraffa_messaging.dart';
-import 'u1_subject.dart'
-    show ScriptedBridge;
+
+import 'u1_subject.dart' show ScriptedBridge;
 
 /// Subject for behavior U6 — declared contract:
 /// `send(OutboundMessage) -> Message`.
@@ -54,5 +55,8 @@ final BridgeTransport u6Transport = BridgeTransport('sms', u6Bridge);
 /// real [BridgeTransport] with the scripted (possibly malformed)
 /// reply.
 Object? subject_u6(Object? outboundmessage) {
-  return u6Transport.send(outboundmessage! as OutboundMessage);
+  return u6Transport.send(
+    outboundmessage! as OutboundMessage,
+    ZfaContext.root(),
+  );
 }
