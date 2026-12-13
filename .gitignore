@@ -9,3 +9,4 @@ coverage/
 .zfa.json
 worktrees/
 .zfa-freeze/
+pubspec_overrides.yaml

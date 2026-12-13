@@ -3,7 +3,8 @@ part of 'message.dart';
 
 // ignore_for_file: UNNECESSARY_CAST
 // ignore_for_file: type=lint
-final class Message implements ZorphyEntityBase<String> {
+final class Message
+    implements ZorphyEntityBase<String>, ZorphyBoundedWireEncodable {
   const Message.fromTrusted({
     required this.id,
     required this.senderId,
