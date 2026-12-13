@@ -11,7 +11,11 @@ environment:
   sdk: ^3.13.0
 
 dependencies:
-  zorphy_annotation: ^3.7.0
+  # zuraffa_core 8.x is generated against zorphy_annotation 3.6.x: a consumer
+  # resolving 3.7.0 fails to compile (`AsyncSlice` misses `toWire`). The
+  # dependency_overrides pin below only covers this repo, so the published
+  # constraint must exclude 3.7.0 too (arrrrny/zuraffa_core#309).
+  zorphy_annotation: '>=3.6.2 <3.7.0'
   zuraffa_core: ^8.0.0-dev.33
 
 dev_dependencies:

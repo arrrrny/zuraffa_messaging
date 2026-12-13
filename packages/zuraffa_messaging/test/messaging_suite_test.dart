@@ -221,8 +221,67 @@ void main() {
     });
   });
 
-  group('entity contracts (FR-009)', () {
-    test('U13: MessageDeliveryState exposes exactly the seven lifecycle '
+  group('review-fix regressions (PR #4)', () {
+    test('U15: a present-but-non-string record field answers '
+        'invalid_platform_response naming the field', () async {
+      final transport = BridgeTransport(
+        'sms',
+        _ScriptedBridge({
+          'id': null,
+          'senderId': 'a',
+          'recipientId': 'b',
+          'subject': '',
+          'body': 'x',
+          'sentAt': 0,
+          'state': 'sent',
+        }),
+      );
+
+      final result = await transport.send(_outbound(), context);
+
+      expect(result.isErr, isTrue);
+      expect(result.errorOrNull!.code, 'invalid_platform_response');
+      expect(result.errorOrNull!.message, contains('id'));
+    });
+
+    test('U16: markRead routes by the longest matching channel prefix', () async {
+      final sms = InMemoryTransport('sms');
+      final smsOld = InMemoryTransport('sms-old');
+      final messaging = MessagingService([sms, smsOld]);
+
+      final message = (await messaging.send(
+        'sms-old',
+        _outbound(),
+        context,
+      )).valueOrNull!;
+      expect(message.id, startsWith('msg-sms-old-'));
+
+      expect(
+        (await messaging.markRead(message.id, context)).valueOrNull,
+        isTrue,
+      );
+      expect(smsOld.acknowledged, [message.id]);
+      expect(sms.acknowledged, isEmpty);
+    });
+
+    test('U17: platform(undeliverable) and undeliverable() agree on the '
+        'network reason', () {
+      final fromPlatform = MessagingFailures.platform(
+        'undeliverable',
+        'blocked',
+      );
+      final direct = MessagingFailures.undeliverable('r', 'blocked');
+
+      expect(fromPlatform, isA<NetworkFailure>());
+      expect(
+        (fromPlatform as NetworkFailure).reason,
+        (direct as NetworkFailure).reason,
+      );
+      expect(fromPlatform.vendorCode, 'undeliverable');
+    });
+  });
+
+  group('entity contracts (FR-009)', () {    test('U13: MessageDeliveryState exposes exactly the seven lifecycle '
         'states', () {
       expect(MessageDeliveryState.values.map((s) => s.name), [
         'queued',
@@ -278,6 +337,16 @@ Message _message({required String id}) => Message.fromTrusted(
   sentAt: 1_000_000,
   state: MessageDeliveryState.sent,
 );
+
+/// A bridge that replays one scripted reply for every invocation.
+class _ScriptedBridge implements MessagingBridge {
+  _ScriptedBridge(this.reply);
+
+  final Object? reply;
+
+  @override
+  Future<Object?> invoke(String method, Object? arguments) async => reply;
+}
 
 /// A transport that scripts its failure mode or its result — for the seams
 /// the InMemory adapter cannot reach.

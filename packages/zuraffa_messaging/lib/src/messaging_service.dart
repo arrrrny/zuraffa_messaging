@@ -83,7 +83,11 @@ class MessagingService {
     if (message == null) return const Ok(false);
 
     MessageTransport? transport;
-    for (final candidate in _transports.values) {
+    // Longest channel first: `msg-sms-old-0` must route to `sms-old`, not to
+    // the shorter `sms` prefix.
+    final candidates = _transports.values.toList()
+      ..sort((a, b) => b.channel.length.compareTo(a.channel.length));
+    for (final candidate in candidates) {
       if (message.id.startsWith('msg-${candidate.channel}-')) {
         transport = candidate;
         break;

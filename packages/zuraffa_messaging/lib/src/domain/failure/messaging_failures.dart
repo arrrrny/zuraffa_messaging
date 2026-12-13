@@ -29,7 +29,7 @@ abstract final class MessagingFailures {
       case 'undeliverable':
         return AppFailure.network(
           message: message,
-          reason: NetworkFailureReason.unknown,
+          reason: NetworkFailureReason.connect,
           vendorCode: code,
         );
       case 'permission_denied':

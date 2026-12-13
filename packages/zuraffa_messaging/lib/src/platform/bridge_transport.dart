@@ -136,6 +136,13 @@ class BridgeTransport implements MessageTransport {
           ),
         );
       }
+      if (field != 'sentAt' && field != 'state' && record[field] is! String) {
+        return Err(
+          MessagingFailures.invalidPlatformResponse(
+            '$context carries non-string "$field": ${record[field]}',
+          ),
+        );
+      }
     }
     final Object? stateName = record['state'];
     final MessageDeliveryState? state = stateName is String
