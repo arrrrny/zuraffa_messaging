@@ -14,7 +14,9 @@
 library;
 
 import 'package:test/test.dart';
+import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_messaging/zuraffa_messaging.dart';
+
 import '../../../specs/002-platform-transports/tdd/u2_subject.dart'
     show u2Bridge, u2Reply;
 import '../../../specs/002-platform-transports/tdd/u2_subject.dart' as subject;
@@ -39,7 +41,9 @@ void main() {
         'state': 'sent',
       };
 
-      final message = await subject.subject_u2(outbound) as Message;
+      final message = (await subject.subject_u2(
+        outbound,
+      ) as Result<Message, AppFailure>).valueOrNull!;
 
       final call = u2Bridge.calls.single;
       expect(call.method, 'send');

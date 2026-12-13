@@ -4,14 +4,16 @@
 // The vacuous-guard was replaced with real outcome assertions.
 
 import 'package:test/test.dart';
+import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_messaging/zuraffa_messaging.dart';
+
 import '../../../specs/002-platform-transports/tdd/u6_subject.dart'
     show u6Reply;
 import '../../../specs/002-platform-transports/tdd/u6_subject.dart' as subject;
 
 void main() {
   group('U6 (FR-006, BridgeTransport.send, Message)', () {
-    test('U6 — A reply record that cannot decode — missing id, missing `sentAt`, or a delivery-state string outside the seven-state vocabulary — MUST raise the typed `MessagingException` with code `invalid_platform_response` naming the offending field.', () async {
+    test('U6 — A reply record that cannot decode — missing id, missing `sentAt`, or a delivery-state string outside the seven-state vocabulary — MUST answer the typed `AppFailure` with code `invalid_platform_response` naming the offending field.', () async {
       const outbound = OutboundMessage(
         senderId: 'app',
         recipientId: '+15550001111',
@@ -26,14 +28,10 @@ void main() {
         'sentAt': 0,
         'state': 'sent',
       };
-      await expectLater(
-        subject.subject_u6(outbound),
-        throwsA(
-          isA<MessagingException>()
-              .having((e) => e.code, 'code', 'invalid_platform_response')
-              .having((e) => e.message, 'message', contains('id')),
-        ),
-      );
+      final missingId =
+          await subject.subject_u6(outbound) as Result<Message, AppFailure>;
+      expect(missingId.errorOrNull!.code, 'invalid_platform_response');
+      expect(missingId.errorOrNull!.message, contains('id'));
 
       u6Reply = {
         'id': 'msg-sms-0',
@@ -44,14 +42,10 @@ void main() {
         'sentAt': 0,
         'state': 'teleported',
       };
-      await expectLater(
-        subject.subject_u6(outbound),
-        throwsA(
-          isA<MessagingException>()
-              .having((e) => e.code, 'code', 'invalid_platform_response')
-              .having((e) => e.message, 'message', contains('teleported')),
-        ),
-      );
+      final unknownState =
+          await subject.subject_u6(outbound) as Result<Message, AppFailure>;
+      expect(unknownState.errorOrNull!.code, 'invalid_platform_response');
+      expect(unknownState.errorOrNull!.message, contains('teleported'));
 
       u6Reply = {
         'id': 'msg-sms-0',
@@ -62,14 +56,10 @@ void main() {
         'sentAt': 'soon',
         'state': 'sent',
       };
-      await expectLater(
-        subject.subject_u6(outbound),
-        throwsA(
-          isA<MessagingException>()
-              .having((e) => e.code, 'code', 'invalid_platform_response')
-              .having((e) => e.message, 'message', contains('sentAt')),
-        ),
-      );
+      final badSentAt =
+          await subject.subject_u6(outbound) as Result<Message, AppFailure>;
+      expect(badSentAt.errorOrNull!.code, 'invalid_platform_response');
+      expect(badSentAt.errorOrNull!.message, contains('sentAt'));
     });
   });
 }

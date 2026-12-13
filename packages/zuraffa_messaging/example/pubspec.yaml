@@ -4,12 +4,12 @@ publish_to: 'none'
 version: 0.1.0+1
 
 environment:
-  sdk: ^3.13.2
+  sdk: ^3.13.0
 
 dependencies:
   flutter:
     sdk: flutter
-  get_it: ^9.2.1
+  zuraffa_core: ^8.0.0-dev.33
   zuraffa_messaging:
     path: ../
 
@@ -17,6 +17,12 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+
+dependency_overrides:
+  # Upstream incompatibility (arrrrny/zuraffa_core#309): zuraffa_core does
+  # not compile against zorphy_annotation 3.7.0. Pin the last compatible
+  # annotation until the core republishes.
+  zorphy_annotation: 3.6.2
 
 flutter:
   uses-material-design: true

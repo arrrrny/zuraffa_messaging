@@ -3,23 +3,21 @@
 //
 // behavior_id: U5
 // source_criterion: FR-005, MessagingService.send, MessageTransport.send
-// description: Transport failures MUST surface verbatim through `MessagingService.send` — the typed `MessagingException` reaches the caller unmodified and any transport-thrown exception is never wrapped, swallowed, or converted — and failed sends MUST NOT enter the history.
+// description: Transport failures MUST surface verbatim through `MessagingService.send` — the typed failure reaches the caller unmodified and any transport-thrown error is normalized at the boundary into a typed `AppFailure` — and failed sends MUST NOT enter the history.
 //
 // CONTRACT-DERIVED SUBJECT (issue #1259): the signature below is
 // derived from the spec's declared Layer Contract:
 //
-//     send(String, OutboundMessage) -> Message
+//     send(String, OutboundMessage, ZfaContext) -> Result<Message, AppFailure>
 //
 // Hand-implemented (issue #1308 hand-delta seam): drives a
 // `MessagingService` whose channel `sms` transport scripts failures —
-// [ScriptedFailureTransport.throwsWhen] decides between the typed
-// undeliverable failure and an arbitrary exception — so the subject
-// exercises verbatim failure surfacing through the facade.
-// The subject name is derived from the behavior id and is deliberately
-// snake_cased (issue #1035).
+// [ScriptedFailureTransport.failureWhen] decides between a typed failure and
+// a normalized arbitrary error.
 // ignore_for_file: non_constant_identifier_names
 library;
 
+import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_messaging/zuraffa_messaging.dart';
 
 final ScriptedFailureTransport _failingTransport = ScriptedFailureTransport(
@@ -33,29 +31,36 @@ final MessagingService _service = MessagingService()
 ScriptedFailureTransport get failingTransport => _failingTransport;
 
 Object? subject_u5(String text, Object? outboundmessage) {
-  return _service.send(text, outboundmessage! as OutboundMessage);
+  return _service.send(
+    text,
+    outboundmessage! as OutboundMessage,
+    ZfaContext.root(),
+  );
 }
 
-/// A transport whose [send] throws the scripted failure.
+/// A transport whose [send] answers the scripted failure.
 class ScriptedFailureTransport implements MessageTransport {
   ScriptedFailureTransport(this.channel);
 
   @override
   final String channel;
 
-  /// When non-null, [send] throws exactly this object.
-  Object? throwsWhen;
+  /// When non-null, [send] answers exactly this failure.
+  AppFailure? failureWhen;
 
   /// Messages that passed through [send] without a scripted failure.
   final List<Message> sent = [];
 
   @override
-  Future<Message> send(OutboundMessage message) async {
-    final failure = throwsWhen;
+  Future<Result<Message, AppFailure>> send(
+    OutboundMessage message,
+    ZfaContext context,
+  ) async {
+    final failure = failureWhen;
     if (failure != null) {
-      throw failure;
+      return Err(failure);
     }
-    final persisted = Message(
+    final persisted = Message.fromTrusted(
       id: 'msg-$channel-0',
       senderId: message.senderId,
       recipientId: message.recipientId,
@@ -65,9 +70,12 @@ class ScriptedFailureTransport implements MessageTransport {
       state: MessageDeliveryState.sent,
     );
     sent.add(persisted);
-    return persisted;
+    return Ok(persisted);
   }
 
   @override
-  Future<bool> acknowledge(String messageId) async => true;
+  Future<Result<bool, AppFailure>> acknowledge(
+    String messageId,
+    ZfaContext context,
+  ) async => const Ok(true);
 }

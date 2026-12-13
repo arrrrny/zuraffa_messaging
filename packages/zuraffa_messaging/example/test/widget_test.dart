@@ -1,21 +1,23 @@
 // Executable documentation: send, history, markRead, and the
-// no_transport error path.
+// no_transport failure path.
 library;
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_messaging/zuraffa_messaging.dart';
 import 'package:zuraffa_messaging_example/main.dart';
 
 void main() {
-  testWidgets('send -> history -> markRead -> no_transport error',
-      (tester) async {
+  testWidgets('send -> history -> markRead -> no_transport failure', (
+    tester,
+  ) async {
     final sms = InMemoryTransport('sms');
-    final messaging = MessagingService()
-      ..register(sms)
-      ..register(InMemoryTransport('push'));
+    final messaging = MessagingService([sms, InMemoryTransport('push')]);
     await tester.pumpWidget(
-        ZuraffaMessagingExampleApp(initialService: messaging));
+      ZuraffaMessagingExampleApp(initialService: messaging),
+    );
 
     // Send on the sms channel: the history tile renders the message.
     await tester.tap(find.byKey(const Key('send')));
@@ -37,8 +39,8 @@ void main() {
     expect(sms.acknowledged, contains(message.id));
     expect(find.byKey(const Key('error-banner')), findsNothing);
 
-    // Selecting 'email (no transport)' and sending surfaces the verbatim
-    // no_transport error in the banner.
+    // Selecting 'email (no transport)' and sending surfaces the typed
+    // no_transport failure in the banner.
     await tester.tap(find.byKey(const Key('channel-picker')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('email (no transport)').last);
@@ -54,13 +56,21 @@ void main() {
     expect(find.byKey(const Key('error-banner')), findsOneWidget);
   });
 
-  test('send on a channel with no transport throws the verbatim error', () async {
-    final messaging = MessagingService()..register(InMemoryTransport('sms'));
-    await expectLater(
-      messaging.send('email',
-          OutboundMessage(senderId: 'app', recipientId: 'x@y.z', body: 'hi')),
-      throwsA(isA<MessagingException>()
-          .having((e) => e.code, 'code', 'no_transport')),
-    );
-  });
+  test(
+    'send on a channel with no transport answers the typed failure',
+    () async {
+      final messaging = MessagingService([InMemoryTransport('sms')]);
+      final result = await messaging.send(
+        'email',
+        const OutboundMessage(
+          senderId: 'app',
+          recipientId: 'x@y.z',
+          body: 'hi',
+        ),
+        ZfaContext.root(),
+      );
+      expect(result.isErr, isTrue);
+      expect(result.errorOrNull!.code, 'no_transport');
+    },
+  );
 }

@@ -1,42 +1,44 @@
 // GENERATED TEST — `zfa tdd gen U8` (spec 044-test-tdd-generation).
 //
 // behavior_id: U8
-// source_criterion: FR-008, MessagingService.register
+// source_criterion: FR-008, MessagingModule
 // kind: unit
-// description: The composition root `registerMessagingDependencies` MUST register `MessagingService` on the provided `GetIt` as a lazy singleton — repeated resolution yields the identical instance.
+// description: The composition root `MessagingModule` MUST expose the messaging stack as a `ZfaModule` descriptor (id, descriptor registration, start/stop lifecycle) instead of a `GetIt` service-locator registration.
 //
-// This test asserts the observable behavior described above. It is
-// "honest red" on first execution: the paired subject at
-// `../../../specs/001-messaging-port/tdd/u8_subject.dart` is unimplemented, so the test fails through an
-// assertion (not an uncaught error, compile/load error, skip, or
-// placeholder). Replace the subject's
-// stub body with real implementation to make this test pass.
+// This test asserts the observable behavior described above.
+
 library;
 
 import 'package:test/test.dart';
 import 'package:zuraffa_messaging/zuraffa_messaging.dart';
-import '../../../specs/001-messaging-port/tdd/u8_subject.dart'
-    show getIt;
+
 import '../../../specs/001-messaging-port/tdd/u8_subject.dart' as subject;
 
 void main() {
-  group('U8 (FR-008, MessagingService.register)', () {
-    test('U8 — The composition root `registerMessagingDependencies` MUST register `MessagingService` on the provided `GetIt` as a lazy singleton — repeated resolution yields the identical instance.', () {
-      final witness = (() {
-        try {
-          subject.subject_u8(null);
-          return null;
-        } on UnimplementedError catch (error) {
-          return error;
-        }
-      })();
-      expect(witness, isNot(isA<UnimplementedError>()),
-          reason: 'the composition root must be implemented');
+  group('U8 (FR-008, MessagingModule)', () {
+    test('U8 — The composition root `MessagingModule` MUST expose the messaging stack as a `ZfaModule` descriptor (id, descriptor registration, start/stop lifecycle) instead of a `GetIt` service-locator registration.', () async {
+      subject.subject_u8(InMemoryTransport('sms'));
+      expect(subject.module.service.channels, contains('sms'));
+      expect(subject.module.id, 'zuraffa_messaging');
 
-      final first = getIt<MessagingService>();
-      final second = getIt<MessagingService>();
-      expect(identical(first, second), isTrue,
-          reason: 'repeated resolution yields the identical instance');
+      final registry = subject.registryOf();
+      expect(
+        registry.contains(Message.descriptor.typeName),
+        isTrue,
+        reason: 'the Message descriptor is registered before storage',
+      );
+
+      final started = await subject.startModule();
+      expect(started.isOk, isTrue);
+      expect(subject.module.isStarted, isTrue);
+
+      await subject.module.stop();
+      await subject.module.stop();
+      expect(
+        subject.module.service.channels,
+        isEmpty,
+        reason: 'stop is idempotent and releases the transports once',
+      );
     });
   });
 }
