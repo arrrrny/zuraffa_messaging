@@ -15,8 +15,8 @@ library;
 
 import 'package:test/test.dart';
 import 'package:zuraffa_messaging/zuraffa_messaging.dart';
-import '../../../specs/002-platform-transports/tdd/u1_subject.dart'
-    show bridge;
+
+import '../../../specs/002-platform-transports/tdd/u1_subject.dart' show bridge;
 import '../../../specs/002-platform-transports/tdd/u1_subject.dart' as subject;
 
 void main() {

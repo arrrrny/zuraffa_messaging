@@ -10,10 +10,13 @@ void main() {
     expect(kit.nativePlugin, 'ZuraffaMessagingPlugin');
     expect(kit.contract, same(MessagingChannelContract.shared));
     expect(kit.contract.channelName, 'plugins.zuraffa.dev/messaging');
-    expect(
-      kit.contract.methods,
-      ['send', 'acknowledge', 'blockRecipient', 'sent', 'reset'],
-    );
+    expect(kit.contract.methods, [
+      'send',
+      'acknowledge',
+      'blockRecipient',
+      'sent',
+      'reset',
+    ]);
     expect(kit.contract.errorCodes, ['undeliverable']);
   });
 }
