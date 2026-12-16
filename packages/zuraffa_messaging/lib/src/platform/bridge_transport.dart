@@ -1,11 +1,11 @@
 import 'package:zuraffa_core/runtime.dart';
+import 'package:zuraffa_messaging_platform_interface/zuraffa_messaging_platform_interface.dart';
 
 import '../domain/entities/enums/message_delivery_state.dart';
 import '../domain/entities/message/message.dart';
 import '../domain/failure/messaging_failures.dart';
 import '../domain/transport/message_transport.dart';
 import 'messaging_bridge.dart';
-import 'messaging_channel_contract.dart';
 
 /// A [MessageTransport] whose native store lives behind a
 /// [MessagingBridge] — the platform-package transport. One instance

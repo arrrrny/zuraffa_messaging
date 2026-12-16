@@ -10,3 +10,5 @@ coverage/
 worktrees/
 .zfa-freeze/
 pubspec_overrides.yaml
+hooks/_/
+mutation-out/

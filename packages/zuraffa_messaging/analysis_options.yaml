@@ -9,3 +9,4 @@ analyzer:
     # zfa tdd generated tests — frozen by the spec's mutation audit;
     # their await-on-Object idioms are generator output.
     - test/tdd/**
+    - build/**

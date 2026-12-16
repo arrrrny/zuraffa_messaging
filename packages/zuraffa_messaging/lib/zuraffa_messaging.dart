@@ -25,5 +25,8 @@ export 'src/domain/entities/message/message.dart';
 export 'src/messaging_module.dart';
 export 'src/messaging_service.dart';
 export 'src/platform/messaging_bridge.dart';
-export 'src/platform/messaging_channel_contract.dart';
+
+export 'package:zuraffa_messaging_platform_interface/zuraffa_messaging_platform_interface.dart'
+    show MessagingChannelContract, ZuraffaMessagingPlatform;
+
 export 'src/platform/bridge_transport.dart';

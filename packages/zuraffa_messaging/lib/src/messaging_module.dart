@@ -1,5 +1,6 @@
 import 'package:zuraffa_core/durable.dart';
 import 'package:zuraffa_core/runtime.dart';
+import 'package:zuraffa_messaging_platform_interface/zuraffa_messaging_platform_interface.dart';
 
 import 'domain/entities/message/message.dart';
 import 'messaging_service.dart';
@@ -51,6 +52,7 @@ class MessagingModule extends ZfaModule {
   Future<void> stop() async {
     if (_stopped) return;
     _stopped = true;
+    await ZuraffaMessagingPlatform.instance.dispose();
     service.dispose();
   }
 

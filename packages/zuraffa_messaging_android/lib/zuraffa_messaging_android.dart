@@ -4,7 +4,9 @@
 /// channel against (spec 002-platform-transports).
 library;
 
-import 'package:zuraffa_messaging/zuraffa_messaging.dart';
+import 'package:zuraffa_messaging_platform_interface/zuraffa_messaging_platform_interface.dart';
+
+export 'src/zuraffa_messaging_android_platform.dart';
 
 /// The Android pinning of `MessagingChannelContract.shared`.
 class AndroidMessagingContract {
