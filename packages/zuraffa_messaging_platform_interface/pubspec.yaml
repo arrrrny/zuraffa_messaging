@@ -1,0 +1,27 @@
+name: zuraffa_messaging_platform_interface
+description: >-
+  The platform contract of the zuraffa_messaging federated plugin: the
+  versioned channel contract, the token-verified platform seam every native
+  implementation extends, and the conformance kit they run.
+version: 8.0.0-dev.37
+resolution: workspace
+homepage: https://zuraffa.com
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  plugin_platform_interface: ^2.1.8
+  zuraffa_core: ^8.0.0-dev.41
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0
+
+repository: https://github.com/arrrrny/zuraffa_messaging
+issue_tracker: https://github.com/arrrrny/zuraffa_messaging/issues
+
+topics:
+  - messaging
+  - platform-interface
+  - zuraffa

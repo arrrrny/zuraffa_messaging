@@ -9,3 +9,12 @@ analyzer:
     # zfa tdd generated tests — frozen by the spec's mutation audit;
     # their await-on-Object idioms are generator output.
     - test/tdd/**
+    # zfa-generated enum barrel: the generator emits `library enums;`, which
+    # trips unnecessary_library_name. Generated output is never hand-edited,
+    # so the generator-owned lint is excluded here until zfa drops the name.
+    - lib/src/domain/entities/enums/index.dart
+    - build/**
+    # The example app is not a workspace member (it resolves the family
+    # through an untracked pubspec_overrides.yaml), so it is never resolved
+    # in CI; analyzing it would only report phantom URI errors.
+    - example/**

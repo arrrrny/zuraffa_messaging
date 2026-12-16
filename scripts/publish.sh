@@ -1,12 +1,12 @@
 #!/bin/bash
 set -e
-# Publishes all packages in dependency order (app package first: the
-# federated adapters declare it as a hosted dependency).
+# Publishes all packages in dependency order: the platform interface first,
+# then the adapters, then the app-facing package that endorses them.
 # Needs dart (and flutter for the plugin adapters) on PATH.
 
 GREEN='\033[0;32m'; BLUE='\033[0;34m'; RED='\033[0;31m'; NC='\033[0m'
 
-PACKAGES_IN_ORDER=("zuraffa_messaging" "zuraffa_messaging_android" "zuraffa_messaging_ios" "zuraffa_messaging_macos")
+PACKAGES_IN_ORDER=("zuraffa_messaging_platform_interface" "zuraffa_messaging_android" "zuraffa_messaging_ios" "zuraffa_messaging_macos" "zuraffa_messaging")
 ROOT_DIR="$(cd "$(dirname "$0")/.." >/dev/null 2>&1; pwd -P)"
 
 for pkg in "${PACKAGES_IN_ORDER[@]}"; do

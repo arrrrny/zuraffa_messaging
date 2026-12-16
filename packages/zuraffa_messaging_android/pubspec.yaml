@@ -3,6 +3,7 @@ description: >-
   Android implementation of zuraffa_messaging — the native messaging-store
   plugin (Kotlin, SharedPreferences) plus the contract conformance kit.
 version: 8.0.0-dev.37
+resolution: workspace
 homepage: https://zuraffa.com
 
 environment:
@@ -16,12 +17,13 @@ flutter:
       android:
         package: dev.zuraffa.messaging
         pluginClass: ZuraffaMessagingPlugin
+        dartPluginClass: ZuraffaMessagingAndroid
 
 dependencies:
   flutter:
     sdk: flutter
-  zuraffa_core: ^8.0.0-dev.37
-  zuraffa_messaging: ^8.0.0-dev.37
+  zuraffa_core: ^8.0.0-dev.41
+  zuraffa_messaging_platform_interface: ^8.0.0-dev.37
 
 dev_dependencies:
   flutter_test:

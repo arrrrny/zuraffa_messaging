@@ -1,8 +1,17 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zuraffa_messaging/zuraffa_messaging.dart';
 import 'package:zuraffa_messaging_macos/zuraffa_messaging_macos.dart';
+import 'package:zuraffa_messaging_platform_interface/zuraffa_messaging_platform_interface.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  final channel = MethodChannel(MessagingChannelContract.shared.channelName);
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+
+  tearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
   test('MacosMessagingContract pins the shared channel contract', () {
     const kit = MacosMessagingContract();
 
@@ -18,5 +27,58 @@ void main() {
       'reset',
     ]);
     expect(kit.contract.errorCodes, ['undeliverable']);
+  });
+
+  test(
+    'ZuraffaMessagingMacos.registerWith installs the platform implementation',
+    () {
+      ZuraffaMessagingMacos.registerWith();
+      expect(ZuraffaMessagingPlatform.instance, isA<ZuraffaMessagingMacos>());
+      ZuraffaMessagingPlatform.resetForTesting();
+    },
+  );
+
+  test('invoke maps a PlatformException onto the typed failure', () async {
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      throw PlatformException(
+        code: 'undeliverable',
+        message: 'recipient blocked',
+      );
+    });
+
+    await expectLater(
+      ZuraffaMessagingMacos().invoke('send', const <String, Object?>{}),
+      throwsA(
+        isA<ZuraffaMessagingPlatformFailure>()
+            .having((failure) => failure.code, 'code', 'undeliverable')
+            .having(
+              (failure) => failure.message,
+              'message',
+              'recipient blocked',
+            )
+            .having(
+              (failure) => failure.cause,
+              'cause',
+              isA<PlatformException>(),
+            )
+            .having((failure) => failure.stackTrace, 'stackTrace', isNotNull),
+      ),
+    );
+  });
+
+  test('invoke maps every other error through the mapper', () async {
+    await expectLater(
+      ZuraffaMessagingMacos().invoke('send', const <String, Object?>{}),
+      throwsA(
+        isA<ZuraffaMessagingPlatformFailure>()
+            .having((failure) => failure.code, 'code', 'platform')
+            .having(
+              (failure) => failure.cause,
+              'cause',
+              isA<MissingPluginException>(),
+            )
+            .having((failure) => failure.stackTrace, 'stackTrace', isNotNull),
+      ),
+    );
   });
 }

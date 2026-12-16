@@ -46,10 +46,15 @@ echo -e "${GREEN}Created branch $BRANCH${NC}"
 # Bump every package version and align in-family constraints to ^VERSION.
 # -i.bak is the in-place form BSD and GNU sed both accept (bare -i '' is
 # macOS-only; GNU sed dies on it).
-for pkg in "zuraffa_messaging" "zuraffa_messaging_android" "zuraffa_messaging_ios" "zuraffa_messaging_macos"; do
+FAMILY="zuraffa_messaging_platform_interface zuraffa_messaging_android zuraffa_messaging_ios zuraffa_messaging_macos zuraffa_messaging"
+for pkg in $FAMILY; do
     pubspec="packages/$pkg/pubspec.yaml"
     sed -i.bak -E "s/^version: .*/version: $VERSION/" "$pubspec" && rm -f "$pubspec.bak"
-    sed -i.bak -E "/^( *zuraffa_messaging: \^)/s|.*|  zuraffa_messaging: ^$VERSION|" "$pubspec" && rm -f "$pubspec.bak"
+    # Every in-family dependency (the app-facing package declares the three
+    # adapters too), so a major release never leaves an old caret behind.
+    for dep in $FAMILY; do
+        sed -i.bak -E "/^( *$dep: \^)/s|.*|  $dep: ^$VERSION|" "$pubspec" && rm -f "$pubspec.bak"
+    done
     echo -e "${BLUE}$pkg -> $VERSION (in-family deps ^$VERSION)${NC}"
 done
 
@@ -64,7 +69,7 @@ if [ -z "$ENTRY" ]; then
 
 - $LAST_SUBJECT"
 fi
-for pkg in "zuraffa_messaging" "zuraffa_messaging_android" "zuraffa_messaging_ios" "zuraffa_messaging_macos"; do
+for pkg in "zuraffa_messaging_platform_interface" "zuraffa_messaging_android" "zuraffa_messaging_ios" "zuraffa_messaging_macos" "zuraffa_messaging"; do
     f="packages/$pkg/CHANGELOG.md"
     grep -q "^## $VERSION" "$f" && continue
     printf '%s\n\n' "$ENTRY" | cat - "$f" > "$f.tmp" && mv "$f.tmp" "$f"
