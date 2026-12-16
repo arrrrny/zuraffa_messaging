@@ -29,8 +29,12 @@ jobs:
         run: dart format --set-exit-if-changed .
       - name: Analyze
         run: dart analyze
+      # Each suite runs from its own package directory: the TDD subjects read
+      # sibling packages through package-relative paths.
       - name: Test (pure Dart packages)
-        run: dart test -j 2 packages/zuraffa_messaging packages/zuraffa_messaging_platform_interface
+        run: |
+          (cd packages/zuraffa_messaging && dart test -j 2)
+          (cd packages/zuraffa_messaging_platform_interface && dart test -j 2)
       - name: Workspace gate (per package)
         run: dart run zuraffa_ci:zci workspace all --packages "packages/*"
       - name: Manifest

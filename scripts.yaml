@@ -2,8 +2,8 @@
 format: dart format .
 analyze: dart analyze
 test:
-  (command): dart test -j 2 packages/zuraffa_messaging packages/zuraffa_messaging_platform_interface
-  workspace: dart test -j 2 packages/zuraffa_messaging packages/zuraffa_messaging_platform_interface
+  (command): (cd packages/zuraffa_messaging && dart test -j 2) && (cd packages/zuraffa_messaging_platform_interface && dart test -j 2)
+  workspace: (cd packages/zuraffa_messaging && dart test -j 2) && (cd packages/zuraffa_messaging_platform_interface && dart test -j 2)
   flutter: flutter test --concurrency=2 packages/zuraffa_messaging_android packages/zuraffa_messaging_ios packages/zuraffa_messaging_macos
 verify: zfa plugin verify
 manifest: dart run zuraffa_ci:zci manifest-check --profile ecosystem-dart
