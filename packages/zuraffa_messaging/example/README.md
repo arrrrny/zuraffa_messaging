@@ -25,6 +25,11 @@ flutter pub get
 flutter run            # pick an android / ios / macos device
 ```
 
+`macos/Flutter/GeneratedPluginRegistrant.swift` is tracked on purpose: it is
+the resolved registration of the macOS adapter (`zuraffa_messaging_macos`)
+that the app-facing package endorses, so a `flutter pub get` / build
+regenerates exactly this content instead of churning the file.
+
 The widget test drives the complete flow (send → history → markRead →
 the no_transport error) as executable documentation.
 

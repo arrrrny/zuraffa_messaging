@@ -49,17 +49,32 @@ void main() {
     final fake = FakeZuraffaMessagingPlatform();
     await runZuraffaMessagingPlatformConformance(fake);
     expect(fake.disposeCount, 2);
+    expect(
+      fake.invocations.single.method,
+      isIn(MessagingChannelContract.shared.methods),
+    );
   });
 
-  test('the failure mapper preserves the original error as cause', () {
+  test('the conformance kit rejects a probe method no implementation '
+      'serves', () async {
+    final fake = FakeZuraffaMessagingPlatform();
+    await expectLater(
+      runZuraffaMessagingPlatformConformance(fake, probeMethod: 'conformance'),
+      throwsA(isA<AssertionError>()),
+    );
+  });
+
+  test('the failure mapper preserves the original error and its stack', () {
     final error = StateError('boom');
+    final stackTrace = StackTrace.current;
     final failure = ZuraffaMessagingPlatformFailureMapper.map(
       error,
-      StackTrace.current,
+      stackTrace,
     );
     expect(failure.code, 'platform');
     expect(failure.message, contains('boom'));
     expect(failure.cause, same(error));
+    expect(failure.stackTrace, same(stackTrace));
     expect(failure.toString(), contains('platform'));
   });
 

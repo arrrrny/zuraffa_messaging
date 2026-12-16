@@ -1,6 +1,5 @@
 import 'package:zuraffa_core/durable.dart';
 import 'package:zuraffa_core/runtime.dart';
-import 'package:zuraffa_messaging_platform_interface/zuraffa_messaging_platform_interface.dart';
 
 import 'domain/entities/message/message.dart';
 import 'messaging_service.dart';
@@ -47,12 +46,16 @@ class MessagingModule extends ZfaModule {
     return const Ok<void, AppFailure>(null);
   }
 
-  /// Reverse-order teardown; idempotent and safe after a partial [start].
+  /// Reverse-order teardown of what this module owns; idempotent and safe
+  /// after a partial [start].
+  ///
+  /// The installed `ZuraffaMessagingPlatform` is app-global (an adapter's
+  /// `registerWith()` installs it), so its teardown belongs to the app that
+  /// installed it, not to this module.
   @override
   Future<void> stop() async {
     if (_stopped) return;
     _stopped = true;
-    await ZuraffaMessagingPlatform.instance.dispose();
     service.dispose();
   }
 

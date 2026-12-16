@@ -64,12 +64,13 @@ class _UnimplementedZuraffaMessagingPlatform extends ZuraffaMessagingPlatform {}
 ///
 /// [code] is one of [MessagingChannelContract.errorCodes] when the native
 /// side declared it; [message] carries the native detail verbatim; [cause]
-/// keeps the original error for diagnosis.
+/// keeps the original error for diagnosis and [stackTrace] its stack.
 final class ZuraffaMessagingPlatformFailure implements Exception {
   const ZuraffaMessagingPlatformFailure({
     required this.code,
     required this.message,
     this.cause,
+    this.stackTrace,
   });
 
   final String code;
@@ -78,6 +79,9 @@ final class ZuraffaMessagingPlatformFailure implements Exception {
 
   final Object? cause;
 
+  /// The stack trace of [cause], when it was captured.
+  final StackTrace? stackTrace;
+
   @override
   String toString() => 'ZuraffaMessagingPlatformFailure($code): $message';
 }
@@ -85,7 +89,7 @@ final class ZuraffaMessagingPlatformFailure implements Exception {
 /// Maps an arbitrary platform error onto the typed
 /// [ZuraffaMessagingPlatformFailure] vocabulary.
 abstract final class ZuraffaMessagingPlatformFailureMapper {
-  /// Wraps [error] as a `platform` failure, preserving it as the cause.
+  /// Wraps [error] as a `platform` failure, preserving it and its stack.
   static ZuraffaMessagingPlatformFailure map(
     Object error,
     StackTrace stackTrace,
@@ -94,6 +98,7 @@ abstract final class ZuraffaMessagingPlatformFailureMapper {
       code: 'platform',
       message: '$error',
       cause: error,
+      stackTrace: stackTrace,
     );
   }
 }

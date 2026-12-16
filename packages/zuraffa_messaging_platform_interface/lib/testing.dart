@@ -2,6 +2,7 @@
 /// a recording fake and the contract checks.
 library;
 
+import 'src/messaging_channel_contract.dart';
 import 'src/zuraffa_messaging_platform.dart';
 
 /// A recording [ZuraffaMessagingPlatform] for tests and conformance runs.
@@ -33,10 +34,22 @@ final class FakeZuraffaMessagingPlatform extends ZuraffaMessagingPlatform {
 
 /// Runs the contract checks an implementation must survive: an invocation
 /// round-trip and an idempotent teardown.
+///
+/// [probeMethod] must be a method declared by
+/// [MessagingChannelContract.shared] (it defaults to `sent`), so a real
+/// adapter forwards the probe to its native plugin instead of a method no
+/// implementation serves.
 Future<void> runZuraffaMessagingPlatformConformance(
-  ZuraffaMessagingPlatform platform,
-) async {
-  await platform.invoke('conformance', const <String, Object?>{'probe': true});
+  ZuraffaMessagingPlatform platform, {
+  String probeMethod = 'sent',
+  Object? probeArguments,
+}) async {
+  assert(
+    MessagingChannelContract.shared.methods.contains(probeMethod),
+    'probeMethod "$probeMethod" is not declared by '
+    'MessagingChannelContract.shared',
+  );
+  await platform.invoke(probeMethod, probeArguments);
   await platform.dispose();
   await platform.dispose();
 }

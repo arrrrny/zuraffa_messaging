@@ -16,14 +16,21 @@ final class ZuraffaMessagingIos extends ZuraffaMessagingPlatform {
   Future<Object?> invoke(String method, Object? arguments) async {
     try {
       return await _channel.invokeMethod<Object?>(method, arguments);
-    } on PlatformException catch (error) {
-      throw ZuraffaMessagingPlatformFailure(
-        code: error.code,
-        message: error.message ?? error.code,
-        cause: error,
+    } on PlatformException catch (error, stackTrace) {
+      Error.throwWithStackTrace(
+        ZuraffaMessagingPlatformFailure(
+          code: error.code,
+          message: error.message ?? error.code,
+          cause: error,
+          stackTrace: stackTrace,
+        ),
+        stackTrace,
       );
     } on Object catch (error, stackTrace) {
-      throw ZuraffaMessagingPlatformFailureMapper.map(error, stackTrace);
+      Error.throwWithStackTrace(
+        ZuraffaMessagingPlatformFailureMapper.map(error, stackTrace),
+        stackTrace,
+      );
     }
   }
 
