@@ -4,7 +4,7 @@ description: >-
   transports behind one channel-routed facade, with send history, read
   receipts, and the versioned platform-channel contract the federated
   native adapters serve.
-version: 8.0.0-dev.49
+version: 8.0.0-dev.51
 resolution: workspace
 homepage: https://zuraffa.com
 

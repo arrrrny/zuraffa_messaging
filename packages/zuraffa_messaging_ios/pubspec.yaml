@@ -2,7 +2,7 @@ name: zuraffa_messaging_ios
 description: >-
   iOS implementation of zuraffa_messaging — the native messaging-store
   plugin (Swift, UserDefaults) plus the contract conformance kit.
-version: 8.0.0-dev.49
+version: 8.0.0-dev.51
 resolution: workspace
 homepage: https://zuraffa.com
 
