@@ -3,7 +3,7 @@ description: >-
   The platform contract of the zuraffa_messaging federated plugin: the
   versioned channel contract, the token-verified platform seam every native
   implementation extends, and the conformance kit they run.
-version: 8.0.0-dev.37
+version: 8.0.0-dev.49
 resolution: workspace
 homepage: https://zuraffa.com
 

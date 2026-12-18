@@ -2,7 +2,7 @@ name: zuraffa_messaging_android
 description: >-
   Android implementation of zuraffa_messaging — the native messaging-store
   plugin (Kotlin, SharedPreferences) plus the contract conformance kit.
-version: 8.0.0-dev.37
+version: 8.0.0-dev.49
 resolution: workspace
 homepage: https://zuraffa.com
 
