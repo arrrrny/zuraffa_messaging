@@ -159,11 +159,11 @@ package:zuraffa_messaging/zuraffa_messaging.dart:
     stop (method: Future<void> Function())
   MessagingService (class extends Object):
     new (constructor: MessagingService Function([Iterable<MessageTransport> = []]))
-    channels (getter: Iterable<String>)
-    history (getter: List<Message>)
-    dispose (method: void Function())
+    channels (method: Result<List<String>, AppFailure> Function(ZfaContext))
+    dispose (method: Result<void, AppFailure> Function(ZfaContext))
+    history (method: Result<List<Message>, AppFailure> Function(ZfaContext))
     markRead (method: Future<Result<bool, AppFailure>> Function(String, ZfaContext))
-    register (method: void Function(MessageTransport))
+    register (method: Result<void, AppFailure> Function(MessageTransport, ZfaContext))
     send (method: Future<Result<Message, AppFailure>> Function(String, OutboundMessage, ZfaContext))
   OutboundMessage (class extends Object):
     new (const constructor: OutboundMessage Function({required String body, Map<String, Object?> metadata = {}, required String recipientId, required String senderId, String subject = ''}))
@@ -175,7 +175,7 @@ package:zuraffa_messaging/zuraffa_messaging.dart:
   PlatformMessagingBridge (class extends Object implements MessagingBridge):
     new (const constructor: PlatformMessagingBridge Function())
     invoke (method: Future<Object?> Function(String, Object?))
-  ZuraffaMessagingPlatform (class extends PlatformInterface implements ZfaPlatformPort, abstract):
+  ZuraffaMessagingPlatform (class extends Object implements ZfaPlatformPort, abstract):
     instance (static getter: ZuraffaMessagingPlatform)
     instance= (static setter: ZuraffaMessagingPlatform)
     resetForTesting (static method: Future<void> Function())
@@ -194,38 +194,36 @@ dart:core:
   String (referenced)
   bool (referenced)
   int (referenced)
-package:plugin_platform_interface/plugin_platform_interface.dart:
-  PlatformInterface (referenced)
-package:zorphy_annotation/src/archetype_bases.dart (^3.9.1):
+package:zorphy_annotation/src/archetype_bases.dart (^3.9.6):
   ZorphyBoundedWireEncodable (referenced)
   ZorphyEntityBase (referenced)
-package:zorphy_annotation/src/boundary.dart (^3.9.1):
+package:zorphy_annotation/src/boundary.dart (^3.9.6):
   ZorphyBoundaryResult (referenced)
-package:zorphy_annotation/src/lens.dart (^3.9.1):
+package:zorphy_annotation/src/lens.dart (^3.9.6):
   ZorphyLens (referenced)
-package:zorphy_annotation/src/patch.dart (^3.9.1):
+package:zorphy_annotation/src/patch.dart (^3.9.6):
   PatchValue (referenced)
   ZorphyPatch (referenced)
-package:zorphy_annotation/src/zorphy_entity_descriptor.dart (^3.9.1):
+package:zorphy_annotation/src/zorphy_entity_descriptor.dart (^3.9.6):
   ZorphySingleKeyDescriptor (referenced)
-package:zorphy_annotation/src/zorphy_field.dart (^3.9.1):
+package:zorphy_annotation/src/zorphy_field.dart (^3.9.6):
   ZorphyField (referenced)
-package:zorphy_annotation/src/zorphy_wire_mode.dart (^3.9.1):
+package:zorphy_annotation/src/zorphy_wire_mode.dart (^3.9.6):
   ZorphyWireMode (referenced)
-package:zuraffa_core/src/durable/module/zfa_module.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/durable/module/zfa_module.dart (^8.0.0-dev.51):
   ZfaBootstrapBuilder (referenced)
   ZfaModule (referenced)
-package:zuraffa_core/src/durable/store/zfa_type_registry.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/durable/store/zfa_type_registry.dart (^8.0.0-dev.51):
   ZfaTypeRegistry (referenced)
-package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.51):
   ZfaContext (referenced)
-package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.51):
   AppFailure (referenced)
-package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.51):
   Result (referenced)
-package:zuraffa_core/src/runtime/platform/zfa_platform_port.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/platform/zfa_platform_port.dart (^8.0.0-dev.51):
   ZfaPlatformPort (referenced)
-package:zuraffa_messaging_platform_interface/src/messaging_channel_contract.dart (^8.0.0-dev.37):
+package:zuraffa_messaging_platform_interface/src/messaging_channel_contract.dart (^8.0.0-dev.51):
   MessagingChannelContract (see above)
-package:zuraffa_messaging_platform_interface/src/zuraffa_messaging_platform.dart (^8.0.0-dev.37):
+package:zuraffa_messaging_platform_interface/src/zuraffa_messaging_platform.dart (^8.0.0-dev.51):
   ZuraffaMessagingPlatform (see above)

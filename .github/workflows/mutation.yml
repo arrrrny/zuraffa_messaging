@@ -1,0 +1,24 @@
+# The shared mutation gate in diff mode over the changed scope.
+#
+# Pinned to zuraffa_mutation_gate v0.12.2
+# (307f82a64a13cbc416cf598f87831ad7ec0a4779), the tag matching the workspace's
+# declared ^0.12.2: the declared line and the pinned workflow commit are one
+# decision.
+name: mutation
+
+on: [pull_request]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mutation:
+    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@307f82a64a13cbc416cf598f87831ad7ec0a4779
+    with:
+      mode: diff
+      auto-scope: true
+      auto-workspace: true

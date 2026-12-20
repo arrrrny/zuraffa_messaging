@@ -42,8 +42,8 @@ final InMemoryTransport firstTransport = InMemoryTransport('sms');
 final InMemoryTransport secondTransport = InMemoryTransport('sms');
 
 final MessagingService _service = MessagingService()
-  ..register(firstTransport)
-  ..register(secondTransport);
+  ..register(firstTransport, ZfaContext.root())
+  ..register(secondTransport, ZfaContext.root());
 
 Object? subject_u4(String text, Object? outboundmessage) {
   return _service.send(

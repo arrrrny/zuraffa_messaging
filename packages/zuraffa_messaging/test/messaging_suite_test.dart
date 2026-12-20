@@ -91,7 +91,7 @@ void main() {
       );
       expect(result.isErr, isTrue);
       expect(result.errorOrNull, isA<NetworkFailure>());
-      expect(messaging.history, isEmpty);
+      expect(messaging.history(context).valueOrNull, isEmpty);
       expect(transport.sent, isEmpty);
     });
 
@@ -120,7 +120,10 @@ void main() {
       )).valueOrNull!;
 
       expect(identical(returned, transport.sent.single), isTrue);
-      expect(identical(returned, messaging.history.single), isTrue);
+      expect(
+        identical(returned, messaging.history(context).valueOrNull!.single),
+        isTrue,
+      );
     });
   });
 
@@ -130,7 +133,7 @@ void main() {
       final messaging = MessagingService([InMemoryTransport('sms')]);
       await messaging.send('sms', _outbound(), context);
 
-      final snapshot = messaging.history;
+      final snapshot = messaging.history(context).valueOrNull!;
       await messaging.send(
         'sms',
         _outbound(recipient: 'c', body: 'second'),
@@ -138,7 +141,7 @@ void main() {
       );
 
       expect(snapshot, hasLength(1));
-      expect(messaging.history, hasLength(2));
+      expect(messaging.history(context).valueOrNull, hasLength(2));
       expect(() => snapshot.add(snapshot.first), throwsUnsupportedError);
     });
 
@@ -147,18 +150,21 @@ void main() {
       final sms = InMemoryTransport('sms');
       final messaging = MessagingService([sms]);
 
-      final snapshot = messaging.channels;
-      messaging.register(InMemoryTransport('push'));
-      messaging.register(InMemoryTransport('sms'));
+      final snapshot = messaging.channels(context).valueOrNull!;
+      messaging.register(InMemoryTransport('push'), context);
+      messaging.register(InMemoryTransport('sms'), context);
 
       expect(
         snapshot.contains('push'),
         isFalse,
         reason: 'earlier snapshots do not observe later registrations',
       );
-      expect(messaging.channels, containsAll(['sms', 'push']));
       expect(
-        messaging.channels,
+        messaging.channels(context).valueOrNull,
+        containsAll(['sms', 'push']),
+      );
+      expect(
+        messaging.channels(context).valueOrNull,
         hasLength(2),
         reason: 'replacement keeps the channel set stable',
       );
@@ -197,7 +203,7 @@ void main() {
           _outbound(),
           context,
         )).valueOrNull!;
-        messaging.register(replacement);
+        messaging.register(replacement, context);
 
         expect(
           (await messaging.markRead(message.id, context)).valueOrNull,

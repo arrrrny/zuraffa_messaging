@@ -28,7 +28,7 @@ class MessagingService {
   /// Creates the facade, optionally with its transports injected.
   MessagingService([Iterable<MessageTransport> transports = const []]) {
     for (final transport in transports) {
-      register(transport);
+      _transports[transport.channel] = transport;
     }
   }
 
@@ -40,12 +40,25 @@ class MessagingService {
 
   /// Registers a transport for its channel; a second registration for
   /// the same channel replaces the first (last wins, test-friendly).
-  void register(MessageTransport transport) {
+  ///
+  /// Answers [Ok] once the registration landed, or the context's typed abort
+  /// failure ([Err]) when [context] is already done.
+  Result<void, AppFailure> register(
+    MessageTransport transport,
+    ZfaContext context,
+  ) {
+    final abort = context.abortFailure;
+    if (abort != null) return Err(abort);
     _transports[transport.channel] = transport;
+    return const Ok<void, AppFailure>(null);
   }
 
-  /// The registered channels.
-  Iterable<String> get channels => List.unmodifiable(_transports.keys);
+  /// The registered channels, as an unmodifiable snapshot.
+  Result<List<String>, AppFailure> channels(ZfaContext context) {
+    final abort = context.abortFailure;
+    if (abort != null) return Err(abort);
+    return Ok(List.unmodifiable(_transports.keys));
+  }
 
   /// Sends [message] through the transport registered for [channel].
   ///
@@ -97,12 +110,21 @@ class MessagingService {
     return transport.acknowledge(messageId, context);
   }
 
-  /// Every message successfully sent through this service.
-  List<Message> get history => List.unmodifiable(_history);
+  /// Every message successfully sent through this service, as an
+  /// unmodifiable snapshot.
+  Result<List<Message>, AppFailure> history(ZfaContext context) {
+    final abort = context.abortFailure;
+    if (abort != null) return Err(abort);
+    return Ok(List.unmodifiable(_history));
+  }
 
   /// Releases the registered transports and history. Idempotent.
-  void dispose() {
+  ///
+  /// Teardown always runs, even on a done [context]: a cancelled app still
+  /// releases what it holds. The [Ok] reports the release itself.
+  Result<void, AppFailure> dispose(ZfaContext context) {
     _transports.clear();
     _history.clear();
+    return const Ok<void, AppFailure>(null);
   }
 }

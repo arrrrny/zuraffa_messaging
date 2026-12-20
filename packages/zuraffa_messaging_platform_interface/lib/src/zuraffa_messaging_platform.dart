@@ -1,4 +1,3 @@
-import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:zuraffa_core/runtime.dart';
 
 /// The federated platform contract of `zuraffa_messaging`: the seam every
@@ -13,11 +12,14 @@ import 'package:zuraffa_core/runtime.dart';
 /// The lifecycle mirrors the Layer 1 platform-port contract of
 /// `zuraffa_core` (`ZfaPlatformPort`): [dispose] releases the native
 /// resources, is idempotent, and must not throw.
-abstract class ZuraffaMessagingPlatform extends PlatformInterface
-    implements ZfaPlatformPort {
-  ZuraffaMessagingPlatform() : super(token: _token);
+abstract class ZuraffaMessagingPlatform implements ZfaPlatformPort {
+  ZuraffaMessagingPlatform() : _instanceToken = _token;
 
   static final Object _token = Object();
+
+  /// The construction token: only a subclass that ran this constructor (an
+  /// `extends`, never an `implements`) carries it.
+  final Object _instanceToken;
 
   /// The resettable slot of `zuraffa_core` (the Layer 1 platform-port seam,
   /// zuraffa_core#362): one typed slot, a lazy factory, and the lifecycle
@@ -33,8 +35,22 @@ abstract class ZuraffaMessagingPlatform extends PlatformInterface
 
   /// Installs [instance] after proving it extends this contract.
   static set instance(ZuraffaMessagingPlatform instance) {
-    PlatformInterface.verifyToken(instance, _token);
+    if (!_extendsContract(instance)) {
+      throw AssertionError(
+        'ZuraffaMessagingPlatform must be extended, never implemented.',
+      );
+    }
     _registry.register(instance);
+  }
+
+  /// Whether [instance] ran this class's constructor (so it extends the
+  /// contract) instead of merely implementing its interface.
+  static bool _extendsContract(ZuraffaMessagingPlatform instance) {
+    try {
+      return instance._instanceToken == _token;
+    } on NoSuchMethodError {
+      return false;
+    }
   }
 
   /// Disposes the installed platform and forgets it, so the next read starts

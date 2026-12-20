@@ -102,7 +102,8 @@ class _MessagingPageState extends State<MessagingPage> {
 
   @override
   Widget build(BuildContext context) {
-    final messages = _messaging.history;
+    final messages =
+        _messaging.history(ZfaContext.root()).valueOrNull ?? const <Message>[];
     return Scaffold(
       appBar: AppBar(title: const Text('zuraffa_messaging')),
       body: ListView(
@@ -128,7 +129,7 @@ class _MessagingPageState extends State<MessagingPage> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'registered channels: ${_messaging.channels.join(', ')}',
+                    'registered channels: ${_messaging.channels(ZfaContext.root()).valueOrNull?.join(', ') ?? ''}',
                     key: const Key('channels'),
                   ),
                   const Text(

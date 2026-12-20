@@ -95,7 +95,10 @@ void main() {
       expect(pushMessage.id, startsWith('msg-push-'));
       expect(sms.sent, hasLength(1));
       expect(push.sent, hasLength(1));
-      expect(messaging.channels, containsAll(['sms', 'push']));
+      expect(
+        messaging.channels(context).valueOrNull,
+        containsAll(['sms', 'push']),
+      );
     });
 
     test('sending on an unregistered channel is a typed failure', () async {
@@ -145,7 +148,10 @@ void main() {
         context,
       );
 
-      expect(messaging.history.map((m) => m.body), ['first', 'second']);
+      expect(messaging.history(context).valueOrNull!.map((m) => m.body), [
+        'first',
+        'second',
+      ]);
     });
 
     test(
@@ -190,7 +196,7 @@ void main() {
 
       await module.stop();
       await module.stop();
-      expect(module.service.channels, isEmpty);
+      expect(module.service.channels(context).valueOrNull, isEmpty);
     });
   });
 }

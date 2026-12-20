@@ -38,7 +38,8 @@ import 'package:zuraffa_messaging/zuraffa_messaging.dart';
 /// so the subject builds the send history the snapshot contract is
 /// asserted against.
 final InMemoryTransport _transport = InMemoryTransport('sms');
-final MessagingService _service = MessagingService()..register(_transport);
+final MessagingService _service = MessagingService()
+  ..register(_transport, ZfaContext.root());
 
 /// The service whose history/channels snapshots the test asserts on.
 MessagingService get service => _service;
