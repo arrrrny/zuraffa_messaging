@@ -13,8 +13,27 @@ const List<String> _platforms = ['android', 'ios', 'macos'];
 /// The line-coverage percentage adopted from the ubuntu-latest measurement.
 const double _adoptedCoverageFloor = 86.7;
 
-/// The workspace root, two levels above the app-facing package.
-final String _root = Directory.current.parent.parent.path;
+/// The workspace root: the nearest ancestor whose pubspec declares a
+/// `workspace:` key, so the suite runs from any directory of the repository.
+String _resolveRoot() {
+  var directory = Directory.current.absolute;
+  while (true) {
+    final pubspec = File('${directory.path}/pubspec.yaml');
+    if (pubspec.existsSync() &&
+        pubspec.readAsStringSync().contains(
+          RegExp(r'^workspace:', multiLine: true),
+        )) {
+      return directory.path;
+    }
+    final parent = directory.parent;
+    if (parent.path == directory.path) {
+      throw StateError('no workspace root above ${Directory.current.path}');
+    }
+    directory = parent;
+  }
+}
+
+final String _root = _resolveRoot();
 
 String _read(String relative) => File('$_root/$relative').readAsStringSync();
 

@@ -1,10 +1,11 @@
-# The federated-plugin launch CI: the shared gate, the Flutter gate over the
-# app-facing package, and the blueprint proof.
+# The federated-plugin launch CI: the shared gate, the Flutter gates over every
+# Flutter package, and the blueprint proof.
 #
-# The reusable callers pin zuraffa_ci v1.4.0
-# (ba8f16f102faf6d387cc3796a2cd63a01570e3f4) by commit: a mutable tag lets the
+# The reusable callers pin zuraffa_ci by commit: a mutable tag lets the
 # workflow's owner swap the code CI runs without this repository changing a
-# byte.
+# byte. 38a59cf is the commit that sets Flutter up inside the federated gate
+# (v1.4.0's gate ran on a Dart-only runner, which cannot resolve a workspace
+# whose members depend on the Flutter SDK).
 name: CI
 
 on:
@@ -20,18 +21,27 @@ concurrency:
 jobs:
   federated:
     name: Federated gate
-    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-federated-plugin.yml@ba8f16f102faf6d387cc3796a2cd63a01570e3f4
+    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-federated-plugin.yml@38a59cf360fe0707c11de4d428e3c3a7c0cc2168
     with:
       test-concurrency: 2
 
-  # `reusable-federated-plugin.yml` installs only the Dart SDK, so the members
-  # that depend on the Flutter SDK are gated by the Flutter caller instead,
-  # at the app-facing package (the workspace root itself has no tests).
+  # One Flutter gate per Flutter package: the app-facing facade and the three
+  # platform implementations (the workspace root itself has no tests). The
+  # federated gate's Dart test runner cannot run `flutter test`, so these
+  # callers are the only runner the adapter contract suites have.
   flutter:
-    name: Flutter gate
-    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-flutter.yml@ba8f16f102faf6d387cc3796a2cd63a01570e3f4
+    name: Flutter gate (${{ matrix.package }})
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - zuraffa_messaging
+          - zuraffa_messaging_android
+          - zuraffa_messaging_ios
+          - zuraffa_messaging_macos
+    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-flutter.yml@38a59cf360fe0707c11de4d428e3c3a7c0cc2168
     with:
-      working-directory: packages/zuraffa_messaging
+      working-directory: packages/${{ matrix.package }}
       test-concurrency: 2
 
   proof:
@@ -44,11 +54,13 @@ jobs:
           # `zfa tdd verify --branch` audits the branch's commits against its
           # base, so the base ref must be in the local history.
           fetch-depth: 0
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      # The workspace's members depend on the Flutter SDK, so pub resolves
+      # only with Flutter on PATH (it ships Dart too).
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
         with:
-          sdk: stable
+          channel: stable
       - name: Resolve
-        run: dart pub get
+        run: flutter pub get --no-example
       - name: Activate the pinned codegen
         run: dart pub global activate zuraffa_codegen 8.0.0-dev.51
       - name: Proof check (root and every member)
