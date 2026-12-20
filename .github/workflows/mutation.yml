@@ -22,3 +22,6 @@ jobs:
       mode: diff
       auto-scope: true
       auto-workspace: true
+      # The workspace's members declare Flutter, so `auto` would detect it;
+      # the explicit value keeps the SDK decision visible in the caller.
+      flutter: true
