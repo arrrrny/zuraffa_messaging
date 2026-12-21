@@ -2,7 +2,7 @@ name: zuraffa_messaging_macos
 description: >-
   macOS implementation of zuraffa_messaging — the native messaging-store
   plugin (Swift, UserDefaults) plus the contract conformance kit.
-version: 8.0.0-dev.51
+version: 8.0.0-dev.58
 resolution: workspace
 homepage: https://zuraffa.com
 
@@ -21,7 +21,7 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
-  zuraffa_core: ^8.0.0-dev.51
+  zuraffa_core: ^8.0.0-dev.58
   zuraffa_messaging_platform_interface: ^8.0.0-dev.51
 
 dev_dependencies:
