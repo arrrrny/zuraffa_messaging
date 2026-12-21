@@ -7,7 +7,7 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
-const String _workspaceVersion = '8.0.0-dev.51';
+const String _workspaceVersion = '8.0.0-dev.58';
 const List<String> _platforms = ['android', 'ios', 'macos'];
 
 /// The line-coverage percentage adopted from the ubuntu-latest measurement.
