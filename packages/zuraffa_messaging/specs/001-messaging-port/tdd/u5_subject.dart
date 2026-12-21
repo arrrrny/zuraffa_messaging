@@ -25,7 +25,7 @@ final ScriptedFailureTransport _failingTransport = ScriptedFailureTransport(
 );
 
 final MessagingService _service = MessagingService()
-  ..register(_failingTransport);
+  ..register(_failingTransport, ZfaContext.root());
 
 /// The scripted transport the test asserts against.
 ScriptedFailureTransport get failingTransport => _failingTransport;

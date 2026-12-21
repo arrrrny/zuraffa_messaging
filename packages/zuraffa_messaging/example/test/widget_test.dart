@@ -22,7 +22,7 @@ void main() {
     // Send on the sms channel: the history tile renders the message.
     await tester.tap(find.byKey(const Key('send')));
     await tester.pumpAndSettle();
-    final message = messaging.history.single;
+    final message = messaging.history(ZfaContext.root()).valueOrNull!.single;
     expect(message.recipientId, '+905550001234');
     expect(message.body, 'Your code is 1234');
 

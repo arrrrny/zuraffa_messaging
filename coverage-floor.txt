@@ -1,0 +1,3 @@
+# Line-coverage floor for packages/zuraffa_messaging, measured on ubuntu-latest
+# with `zci coverage` (86.71% = 150/173 lines). It only ever rises.
+86.7

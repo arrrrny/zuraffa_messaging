@@ -12,7 +12,6 @@ environment:
   flutter: ">=3.41.0"
 
 dependencies:
-  plugin_platform_interface: ^2.1.8
   zuraffa_core: ^8.0.0-dev.58
 
 dev_dependencies:

@@ -14,7 +14,7 @@ final MessagingModule module = MessagingModule();
 
 void subject_u8(Object? messagetransport) {
   if (messagetransport is MessageTransport) {
-    module.service.register(messagetransport);
+    module.service.register(messagetransport, ZfaContext.root());
   }
 }
 

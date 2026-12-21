@@ -1,7 +1,7 @@
 name: zuraffa_messaging_example
 description: "Demonstrates every zuraffa_messaging operation end to end on android, ios and macos."
 publish_to: 'none'
-version: 0.1.0+1
+version: 8.0.0-dev.58
 
 environment:
   sdk: ^3.13.0

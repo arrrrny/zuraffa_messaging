@@ -20,6 +20,7 @@ class MessagingModule extends ZfaModule {
 
   bool _started = false;
   bool _stopped = false;
+  ZfaContext? _context;
 
   @override
   String get id => 'zuraffa_messaging';
@@ -43,6 +44,7 @@ class MessagingModule extends ZfaModule {
   @override
   Future<Result<void, AppFailure>> start(ZfaContext context) async {
     _started = true;
+    _context = context;
     return const Ok<void, AppFailure>(null);
   }
 
@@ -56,7 +58,7 @@ class MessagingModule extends ZfaModule {
   Future<void> stop() async {
     if (_stopped) return;
     _stopped = true;
-    service.dispose();
+    service.dispose(_context ?? ZfaContext.root());
   }
 
   /// Whether [start] has run.

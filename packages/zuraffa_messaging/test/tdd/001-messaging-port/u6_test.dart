@@ -14,6 +14,7 @@
 library;
 
 import 'package:test/test.dart';
+import 'package:zuraffa_core/runtime.dart';
 import 'package:zuraffa_messaging/zuraffa_messaging.dart';
 
 import '../../../specs/001-messaging-port/tdd/u6_subject.dart' show service;
@@ -37,16 +38,17 @@ void main() {
         ),
       );
 
-      final history = service.history;
+      final context = ZfaContext.root();
+      final history = service.history(context).valueOrNull!;
       expect(history.map((m) => m.body), ['first', 'second']);
       expect(() => history.add(history.first), throwsUnsupportedError);
 
-      final channels = service.channels;
+      final channels = service.channels(context).valueOrNull!;
       expect(channels, contains('sms'));
       expect(() => (channels as dynamic).add('email'), throwsUnsupportedError);
 
       final replacement = InMemoryTransport('sms');
-      service.register(replacement);
+      service.register(replacement, context);
       await subject.subject_u6(
         'sms',
         const OutboundMessage(
@@ -59,7 +61,11 @@ void main() {
         'first',
         'second',
       ], reason: 'earlier snapshots never observe later sends');
-      expect(service.history.map((m) => m.body), ['first', 'second', 'third']);
+      expect(service.history(context).valueOrNull!.map((m) => m.body), [
+        'first',
+        'second',
+        'third',
+      ]);
       expect(
         channels,
         contains('sms'),
