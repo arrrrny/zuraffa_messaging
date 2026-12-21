@@ -4,7 +4,7 @@ description: >-
   transports behind one channel-routed facade, with send history, read
   receipts, and the versioned platform-channel contract the federated
   native adapters serve.
-version: 8.0.0-dev.51
+version: 8.0.0-dev.58
 resolution: workspace
 homepage: https://zuraffa.com
 
@@ -16,7 +16,7 @@ dependencies:
   flutter:
     sdk: flutter
   zorphy_annotation: ^3.9.6
-  zuraffa_core: ^8.0.0-dev.51
+  zuraffa_core: ^8.0.0-dev.58
   zuraffa_messaging_platform_interface: ^8.0.0-dev.51
   zuraffa_messaging_android: ^8.0.0-dev.51
   zuraffa_messaging_ios: ^8.0.0-dev.51
