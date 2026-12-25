@@ -72,6 +72,8 @@ jobs:
           done
       - name: TDD verify
         run: zfa tdd verify --branch --base "origin/${{ github.base_ref }}"
+      - name: API golden (platform packages)
+        run: dart run tool/api_summary.dart --check
 
   coverage:
     name: Coverage floor
