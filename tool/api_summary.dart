@@ -6,18 +6,9 @@ import 'package:api_summary/api_summary.dart';
 /// which had no api.txt golden. `dart run tool/api_summary.dart --check`
 /// verifies each committed golden; with no flag it rewrites them.
 const _packages = [
-  (
-    path: 'packages/zuraffa_messaging_android',
-    allowNonPublicTypes: true,
-  ),
-  (
-    path: 'packages/zuraffa_messaging_ios',
-    allowNonPublicTypes: true,
-  ),
-  (
-    path: 'packages/zuraffa_messaging_macos',
-    allowNonPublicTypes: true,
-  ),
+  (path: 'packages/zuraffa_messaging_android', allowNonPublicTypes: true),
+  (path: 'packages/zuraffa_messaging_ios', allowNonPublicTypes: true),
+  (path: 'packages/zuraffa_messaging_macos', allowNonPublicTypes: true),
 ];
 
 Future<void> main(List<String> args) async {
