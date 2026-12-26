@@ -1,1 +1,14 @@
 include: package:lints/recommended.yaml
+
+analyzer:
+  language:
+    # Ecosystem A+ baseline (issue 13): explicit casts, inferred types and
+    # no raw types — enforced on every member package that declares this file.
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    # Every `// ignore:` must carry a documented reason (issue 13).
+    - document_ignores

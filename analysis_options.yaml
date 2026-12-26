@@ -1,0 +1,19 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  exclude:
+    # Build outputs and generator artifacts are never hand-edited.
+    - build/**
+    - "**/*.g.dart"
+    - "**/*.zorphy.dart"
+    - "**/*.zorphy2.dart"
+    - "**/*.g.theme.dart"
+
+linter:
+  rules:
+    # Requires every `// ignore:` to carry a documented reason (issue 13).
+    - document_ignores

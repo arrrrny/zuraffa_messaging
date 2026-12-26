@@ -1,6 +1,12 @@
 include: package:lints/recommended.yaml
 
 analyzer:
+  language:
+    # Ecosystem A+ baseline (issue 13): explicit casts, inferred types and
+    # no raw types — enforced on every member package that declares this file.
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
   exclude:
     # Archival zfa tdd subjects — the `subject_a1` naming and same-dir
     # sibling imports are part of the generated TDD provenance, not
@@ -18,3 +24,8 @@ analyzer:
     # through an untracked pubspec_overrides.yaml), so it is never resolved
     # in CI; analyzing it would only report phantom URI errors.
     - example/**
+
+linter:
+  rules:
+    # Every `// ignore:` must carry a documented reason (issue 13).
+    - document_ignores
