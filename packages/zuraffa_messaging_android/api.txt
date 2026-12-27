@@ -1,0 +1,22 @@
+environment:
+  flutter: >=3.41.0
+  sdk: ^3.13.0
+package:zuraffa_messaging_android/zuraffa_messaging_android.dart:
+  AndroidMessagingContract (class extends Object):
+    new (const constructor: AndroidMessagingContract Function())
+    contract (getter: MessagingChannelContract)
+    nativePlugin (getter: String)
+    platform (getter: String)
+  ZuraffaMessagingAndroid (class extends ZuraffaMessagingPlatform, final):
+    registerWith (static method: void Function())
+    new (constructor: ZuraffaMessagingAndroid Function())
+    invoke (method: Future<Object?> Function(String, Object?))
+dart:async:
+  Future (referenced)
+dart:core:
+  Object (referenced)
+  String (referenced)
+package:zuraffa_messaging_platform_interface/src/messaging_channel_contract.dart (^8.0.0-dev.51):
+  MessagingChannelContract (referenced)
+package:zuraffa_messaging_platform_interface/src/zuraffa_messaging_platform.dart (^8.0.0-dev.51):
+  ZuraffaMessagingPlatform (referenced)
