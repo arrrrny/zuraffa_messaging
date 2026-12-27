@@ -20,8 +20,15 @@ jobs:
     uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@307f82a64a13cbc416cf598f87831ad7ec0a4779
     with:
       mode: diff
-      auto-scope: true
-      auto-workspace: true
+      # Scope the diff to the changed files via the explicit complete manifest
+      # (mutation-scope.xml) instead of --auto-scope --auto-workspace. The gate's
+      # auto-workspace diff attribution over-includes every workspace source for
+      # any diff, so a non-Dart PR swept all 18 sources and cap-killed the sweep;
+      # the manifest scopes to the touched files (0 for a non-Dart PR -> the job
+      # skips the sweep and goes green, instant) and 1 for a one-file Dart PR.
+      auto-scope: false
+      auto-workspace: false
+      scope: mutation-scope.xml
       # The workspace's members declare Flutter, so `auto` would detect it;
       # the explicit value keeps the SDK decision visible in the caller.
       flutter: true
