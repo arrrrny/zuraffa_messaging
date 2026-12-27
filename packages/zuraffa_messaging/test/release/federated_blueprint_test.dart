@@ -93,8 +93,11 @@ void main() {
         ),
       );
       expect(mutation, contains('mode: diff'));
-      expect(mutation, contains('auto-scope: true'));
-      expect(mutation, contains('auto-workspace: true'));
+      // The diff scope is the explicit complete manifest (mutation-scope.xml),
+      // not the auto workspace sweep that over-included every source (#20).
+      expect(mutation, contains('auto-scope: false'));
+      expect(mutation, contains('auto-workspace: false'));
+      expect(mutation, contains('scope: mutation-scope.xml'));
     });
 
     test('the local gate adapter exists', () {
