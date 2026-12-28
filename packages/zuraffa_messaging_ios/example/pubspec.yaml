@@ -1,7 +1,7 @@
 name: zuraffa_messaging_ios_example
 description: "Offline verification example for zuraffa_messaging_ios."
 publish_to: none
-version: 8.0.0-dev.58
+version: 8.0.0-dev.70
 
 environment:
   sdk: ^3.13.0
@@ -11,10 +11,6 @@ dependencies:
     sdk: flutter
   zuraffa_messaging_ios:
     path: ../
-  zuraffa_messaging_platform_interface:
-    path: ../../zuraffa_messaging_platform_interface
-
-dependency_overrides:
   zuraffa_messaging_platform_interface:
     path: ../../zuraffa_messaging_platform_interface
 
