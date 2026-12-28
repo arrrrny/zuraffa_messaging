@@ -16,7 +16,7 @@ dart:async:
 dart:core:
   Object (referenced)
   String (referenced)
-package:zuraffa_messaging_platform_interface/src/messaging_channel_contract.dart (^8.0.0-dev.51):
+package:zuraffa_messaging_platform_interface/src/messaging_channel_contract.dart (^8.0.0-dev.70):
   MessagingChannelContract (referenced)
-package:zuraffa_messaging_platform_interface/src/zuraffa_messaging_platform.dart (^8.0.0-dev.51):
+package:zuraffa_messaging_platform_interface/src/zuraffa_messaging_platform.dart (^8.0.0-dev.70):
   ZuraffaMessagingPlatform (referenced)
