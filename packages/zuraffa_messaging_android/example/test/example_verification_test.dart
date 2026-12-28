@@ -108,7 +108,10 @@ void main() {
     // with MissingPluginException here. Inside a testWidgets fake-async zone the
     // same invoke never completes and hangs the suite, so the unmocked mapping
     // is asserted here instead of in the testWidgets above.
-    messenger.setMockMethodCallHandler(channel, null); // ensure unmocked (tearDown clears between tests)
+    messenger.setMockMethodCallHandler(
+      channel,
+      null,
+    ); // ensure unmocked (tearDown clears between tests)
     ZuraffaMessagingAndroid.registerWith();
     final platform = ZuraffaMessagingPlatform.instance;
     await expectLater(
