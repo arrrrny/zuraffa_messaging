@@ -1,0 +1,15 @@
+name: zuraffa_messaging_platform_interface_example
+description: "Pure-Dart verification example for zuraffa_messaging_platform_interface and its testing conformance kit."
+publish_to: none
+version: 8.0.0-dev.70
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  zuraffa_core: ^8.0.0-dev.58
+  zuraffa_messaging_platform_interface:
+    path: ../
+
+dev_dependencies:
+  lints: ^6.0.0

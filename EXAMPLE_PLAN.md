@@ -112,15 +112,15 @@ cd ../../zuraffa_messaging_macos/example && flutter pub get && flutter test --co
 
 | ID | Package / Barrel | Feature Area | Public Surface | Core Assertions | Status |
 | -- | ---------------- | ------------ | -------------- | --------------- | ------ |
-| REQ-01 | `zuraffa_messaging` / `zuraffa_messaging.dart` | Entities, Enum & `Message` Archetype | `Message`, `OutboundMessage`, `MessageDeliveryState` | Wire round-trip, null-clearing `copyWith`, equality, all delivery states | PENDING |
-| REQ-02 | `zuraffa_messaging` / `zuraffa_messaging.dart` | Transports, Failures & `MessagingService` | `MessageTransport`, `InMemoryTransport`, `MessagingFailures`, `MessagingService` | Register, send per channel, history order, `markRead`, `no_transport` failure | PENDING |
-| REQ-03 | `zuraffa_messaging` / `zuraffa_messaging.dart` | `MessagingModule` Lifecycle | `MessagingModule` | Constructor injection, `start`/`stop` lifecycle | PENDING |
-| REQ-04 | `zuraffa_messaging` / `zuraffa_messaging.dart` | Bridge Transport Layer | `MessagingBridge`, `PlatformMessagingBridge`, `MessagingBridgeException`, `BridgeTransport` | Fake bridge send/error translation, messenger mock round-trip | PENDING |
-| REQ-05 | `zuraffa_messaging_platform_interface` / `zuraffa_messaging_platform_interface.dart` | Channel Contract & Failure Mapper | `MessagingChannelContract`, `ZuraffaMessagingPlatform`, `ZuraffaMessagingPlatformFailure`, `ZuraffaMessagingPlatformFailureMapper` | Token verification, versioned contract constants, failure mapping | PENDING |
-| REQ-06 | `zuraffa_messaging_platform_interface` / `testing.dart` | Conformance Kit | `FakeZuraffaMessagingPlatform`, `runZuraffaMessagingPlatformConformance` | Conformance suite passes cleanly against fake platform | PENDING |
-| REQ-07 | `zuraffa_messaging_android` / `zuraffa_messaging_android.dart` | Android Adapter Offline | `AndroidMessagingContract`, `ZuraffaMessagingAndroid` | Contract parity with `MessagingChannelContract`, fake messenger round-trip | PENDING |
-| REQ-08 | `zuraffa_messaging_ios`, `_macos` | iOS & macOS Adapters Offline | `IosMessagingContract`, `ZuraffaMessagingIos`, `MacosMessagingContract`, `ZuraffaMessagingMacos` | Contract parity, registration & fake messenger round-trip | PENDING |
-| REQ-09 | `zuraffa_messaging` / `example/` | Example Audit Fixes & End-to-End Flow | `packages/zuraffa_messaging/example` | Aligned `zuraffa_core`, updated README, deprecated import note, tests pass | PENDING |
+| REQ-01 | `zuraffa_messaging` / `zuraffa_messaging.dart` | Entities, Enum & `Message` Archetype | `Message`, `OutboundMessage`, `MessageDeliveryState` | Wire round-trip, null-clearing `copyWith`, equality, all delivery states | PASS |
+| REQ-02 | `zuraffa_messaging` / `zuraffa_messaging.dart` | Transports, Failures & `MessagingService` | `MessageTransport`, `InMemoryTransport`, `MessagingFailures`, `MessagingService` | Register, send per channel, history order, `markRead`, `no_transport` failure | WORKAROUND(#25) |
+| REQ-03 | `zuraffa_messaging` / `zuraffa_messaging.dart` | `MessagingModule` Lifecycle | `MessagingModule` | Constructor injection, `start`/`stop` lifecycle | PASS |
+| REQ-04 | `zuraffa_messaging` / `zuraffa_messaging.dart` | Bridge Transport Layer | `MessagingBridge`, `PlatformMessagingBridge`, `MessagingBridgeException`, `BridgeTransport` | Fake bridge send/error translation, messenger mock round-trip | PASS |
+| REQ-05 | `zuraffa_messaging_platform_interface` / `zuraffa_messaging_platform_interface.dart` | Channel Contract & Failure Mapper | `MessagingChannelContract`, `ZuraffaMessagingPlatform`, `ZuraffaMessagingPlatformFailure`, `ZuraffaMessagingPlatformFailureMapper` | Token verification, versioned contract constants, failure mapping | PASS |
+| REQ-06 | `zuraffa_messaging_platform_interface` / `testing.dart` | Conformance Kit | `FakeZuraffaMessagingPlatform`, `runZuraffaMessagingPlatformConformance` | Conformance suite passes cleanly against fake platform | PASS |
+| REQ-07 | `zuraffa_messaging_android` / `zuraffa_messaging_android.dart` | Android Adapter Offline | `AndroidMessagingContract`, `ZuraffaMessagingAndroid` | Contract parity with `MessagingChannelContract`, fake messenger round-trip | PASS |
+| REQ-08 | `zuraffa_messaging_ios`, `_macos` | iOS & macOS Adapters Offline | `IosMessagingContract`, `ZuraffaMessagingIos`, `MacosMessagingContract`, `ZuraffaMessagingMacos` | Contract parity, registration & fake messenger round-trip | PASS |
+| REQ-09 | `zuraffa_messaging` / `example/` | Example Audit Fixes & End-to-End Flow | `packages/zuraffa_messaging/example` | Aligned `zuraffa_core`, updated README, deprecated import note, tests pass | PASS |
 
 ### REQ-01: Core Messaging Entities, Enum & `Message` Zorphy Archetype
 
@@ -254,3 +254,4 @@ Appended in real time by `package-example-build` whenever a real package or ecos
 
 | Req ID | Owning Repo | Misfire Summary | Issue (`/oracle-create-issue`) | Workaround / Status |
 | ------ | ----------- | --------------- | ------------------------------ | ------------------- |
+| REQ-02 | `arrrrny/zuraffa_messaging` | `MessagingService.send` and `markRead` omit `context.abortFailure` guard (unlike `register`, `channels`, `history`), so cancelled `ZfaContext` still delivers and records history. | https://github.com/arrrrny/zuraffa_messaging/issues/25 | `WORKAROUND(#25)` — guarded in `packages/zuraffa_messaging/example/test/example_verification_test.dart`, tracked in `.workarounds/messaging-send-markread-ignore-cancelled-context/workaround.md` |

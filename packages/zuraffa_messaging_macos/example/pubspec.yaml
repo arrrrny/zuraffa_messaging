@@ -1,0 +1,23 @@
+name: zuraffa_messaging_macos_example
+description: "Offline verification example for zuraffa_messaging_macos."
+publish_to: none
+version: 8.0.0-dev.70
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  zuraffa_messaging_macos:
+    path: ../
+  zuraffa_messaging_platform_interface:
+    path: ../../zuraffa_messaging_platform_interface
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
