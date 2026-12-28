@@ -95,8 +95,22 @@ void main() {
       ),
     );
 
-    // Unmocked channel maps MissingPluginException through the mapper.
-    messenger.setMockMethodCallHandler(channel, null);
+    await tester.pumpWidget(const ZuraffaMessagingAndroidExampleApp());
+    expect(find.text('Platform: android'), findsOneWidget);
+    expect(recorded, ['send', 'sent', 'acknowledge', 'blockRecipient']);
+
+    print('[PASS] REQ-07: Android Adapter Offline Verification');
+    print('ALL CHECKS PASSED');
+  });
+
+  test('REQ-07: unmocked channel maps MissingPluginException to a platform failure', () async {
+    // Plain test (real async zone): an unmocked method-channel invoke completes
+    // with MissingPluginException here. Inside a testWidgets fake-async zone the
+    // same invoke never completes and hangs the suite, so the unmocked mapping
+    // is asserted here instead of in the testWidgets above.
+    messenger.setMockMethodCallHandler(channel, null); // ensure unmocked (tearDown clears between tests)
+    ZuraffaMessagingAndroid.registerWith();
+    final platform = ZuraffaMessagingPlatform.instance;
     await expectLater(
       platform.invoke('sent', null),
       throwsA(
@@ -105,12 +119,5 @@ void main() {
             .having((f) => f.cause, 'cause', isA<MissingPluginException>()),
       ),
     );
-
-    await tester.pumpWidget(const ZuraffaMessagingAndroidExampleApp());
-    expect(find.text('Platform: android'), findsOneWidget);
-    expect(recorded, ['send', 'sent', 'acknowledge', 'blockRecipient']);
-
-    print('[PASS] REQ-07: Android Adapter Offline Verification');
-    print('ALL CHECKS PASSED');
   });
 }
