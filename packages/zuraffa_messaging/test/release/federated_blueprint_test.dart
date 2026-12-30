@@ -7,7 +7,7 @@ import 'dart:io';
 
 import 'package:test/test.dart';
 
-const String _workspaceVersion = '8.0.0-dev.58';
+const String _workspaceVersion = '8.0.0-dev.72';
 const List<String> _platforms = ['android', 'ios', 'macos'];
 
 /// The line-coverage percentage adopted from the ubuntu-latest measurement.
@@ -153,8 +153,8 @@ void main() {
     });
 
     test('the zorphy floor tracks the kernel', () {
-      expect(app, contains('zorphy_annotation: ^3.9.6'));
-      expect(app, contains('zorphy: ^3.9.6'));
+      expect(app, contains('zorphy_annotation: ^3.11.8'));
+      expect(app, contains('zorphy: ^3.11.8'));
     });
   });
 

@@ -22,7 +22,7 @@ flutter:
 dependencies:
   flutter:
     sdk: flutter
-  zuraffa_core: ^8.0.0-dev.58
+  zuraffa_core: ^8.0.0-dev.72
   zuraffa_messaging_platform_interface: ^8.0.0-dev.72
 
 dev_dependencies:
