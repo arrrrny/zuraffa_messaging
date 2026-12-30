@@ -1,0 +1,11 @@
+# zuraffa_messaging_platform_interface
+
+Example and usage documentation for `zuraffa_messaging_platform_interface`.
+
+```dart
+import 'package:zuraffa_messaging_platform_interface/zuraffa_messaging_platform_interface.dart';
+
+void main() {
+  // zuraffa_messaging_platform_interface entrypoint
+}
+```
