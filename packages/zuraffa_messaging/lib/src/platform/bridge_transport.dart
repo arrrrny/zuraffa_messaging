@@ -112,7 +112,7 @@ class BridgeTransport implements MessageTransport {
         );
       }
       return Err(MessagingFailures.platform(error.code, error.message));
-    } catch (error, stackTrace) {
+    } on Exception catch (error, stackTrace) {
       return Err(AppFailure.from(error, stackTrace));
     }
   }
