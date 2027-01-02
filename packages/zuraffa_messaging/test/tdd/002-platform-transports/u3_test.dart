@@ -41,10 +41,20 @@ void main() {
 
       final arbitrary = StateError('gateway exploded');
       u3Failure = arbitrary;
-      final normalized =
-          await subject.subject_u3(outbound) as Result<Message, AppFailure>;
-      expect(normalized.errorOrNull, isA<UnexpectedFailure>());
-      expect(normalized.errorOrNull!.message, contains('gateway exploded'));
+      // FR-003: any other failure MUST propagate verbatim. Issue #22 narrows
+      // BridgeTransport's catch to `on Exception`, so a non-Exception Error
+      // from the bridge propagates out of send instead of being normalized
+      // into a generic AppFailure.
+      await expectLater(
+        subject.subject_u3(outbound) as Future<Object?>,
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'message',
+            contains('gateway exploded'),
+          ),
+        ),
+      );
     });
   });
 }

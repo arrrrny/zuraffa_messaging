@@ -2,6 +2,9 @@
 
 Release 8.0.0-dev.72: core/codegen 8.0.0-dev.72, zorphy 3.11.8, zuraffa_ci 1.5.13, mutation_test 2.0.11, mutation_gate 0.20.2
 
+### Fixed
+- Replace the bare `catch` in `BridgeTransport._invoke` (bridge_transport.dart:115) with a typed `on Exception` catch, so non-Exception `Error`s propagate instead of being normalized into a generic `AppFailure`.
+
 ## 8.0.0-dev.70 - 2026-12-28
 
 Mono-version alignment to 8.0.0-dev.70 (zuraffa_core ^8.0.0-dev.70, zorphy 3.11.7, zuraffa_ci 1.5.12, mutation_gate 0.20.1, mutation_test 2.0.9).
